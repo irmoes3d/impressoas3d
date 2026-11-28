@@ -55,7 +55,7 @@ export function Header() {
             <button
               aria-label="Buscar"
               onClick={() => setSearchOpen((v) => !v)}
-              className="hidden h-10 w-10 items-center justify-center rounded-full text-graphite-600 transition hover:bg-graphite-100 hover:text-accent sm:flex"
+              className="flex h-10 w-10 items-center justify-center rounded-full text-graphite-600 transition hover:bg-graphite-100 hover:text-accent"
             >
               <Search size={19} />
             </button>
@@ -128,7 +128,7 @@ export function Header() {
       </header>
 
       {open && (
-        <div className="fixed inset-0 z-50 lg:hidden">
+        <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu de navegação">
           <div className="fixed inset-0 bg-black/80 backdrop-blur-xs" onClick={() => setOpen(false)} />
           <div className="fixed right-0 top-0 z-10 flex h-dvh w-[84%] max-w-sm flex-col gap-1 overflow-y-auto border-l border-graphite-200 bg-surface p-5 shadow-2xl animate-fade-up">
             <div className="mb-4 flex items-center justify-between">
@@ -137,6 +137,21 @@ export function Header() {
                 <X size={20} />
               </button>
             </div>
+            <form
+              onSubmit={(e) => {
+                submitSearch(e);
+                setOpen(false);
+              }}
+              className="mb-3 flex items-center gap-2 rounded-xl border border-graphite-200 bg-paper px-3 py-2.5"
+            >
+              <Search size={16} className="shrink-0 text-graphite-400" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Buscar produtos..."
+                className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-graphite-400"
+              />
+            </form>
             {NAV.map((item) => (
               <Link
                 key={item.href}

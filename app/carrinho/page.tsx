@@ -54,7 +54,7 @@ export default function CarrinhoPage() {
                         .join(" · ") || "Sem personalização"}
                     </p>
                   </div>
-                  <button onClick={() => removeItem(item.id)} aria-label="Remover item" className="h-fit text-graphite-300 hover:text-danger">
+                  <button onClick={() => removeItem(item.id)} aria-label="Remover item" className="h-fit text-graphite-400 hover:text-danger">
                     <Trash2 size={17} />
                   </button>
                 </div>
@@ -82,7 +82,7 @@ export default function CarrinhoPage() {
           </Link>
         </div>
 
-        <div className="h-fit space-y-5 rounded-2xl border border-graphite-100 bg-graphite-100/40 p-6">
+        <div className="h-fit space-y-5 rounded-2xl border border-graphite-100 bg-surface p-6">
           <h2 className="font-display text-lg font-semibold text-ink">Resumo</h2>
 
           <div>
@@ -91,12 +91,12 @@ export default function CarrinhoPage() {
               <input
                 value={couponInput}
                 onChange={(e) => setCouponInput(e.target.value)}
-                placeholder="Ex: PRIMEIRACOMPRA"
-                className="w-full rounded-xl border border-graphite-200 px-3 py-2 text-sm outline-none focus:border-accent"
+                placeholder="Código do cupom"
+                className="min-w-0 w-full rounded-xl border border-graphite-200 px-3 py-2 text-sm outline-none focus:border-accent"
               />
               <button
                 onClick={() => applyCoupon(couponInput)}
-                className="flex items-center gap-1 whitespace-nowrap rounded-xl bg-surface-2 border border-accent/35 px-4 text-sm font-semibold text-ink hover:border-accent hover:text-on-accent"
+                className="flex items-center gap-1 whitespace-nowrap rounded-xl border border-accent/35 bg-surface-2 px-4 text-sm font-semibold text-ink transition hover:border-accent hover:bg-accent hover:text-on-accent"
               >
                 <Tag size={14} /> Aplicar
               </button>

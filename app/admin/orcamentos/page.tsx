@@ -63,9 +63,9 @@ export default function AdminOrcamentosPage() {
 
       <div className="grid gap-3">
         {list.map((q) => (
-          <button key={q.id} onClick={() => setSelected(q)} className="flex items-center justify-between rounded-2xl border border-graphite-100 bg-surface p-5 text-left transition hover:border-accent">
+          <button key={q.id} onClick={() => setSelected(q)} className="flex items-center justify-between gap-3 rounded-2xl border border-graphite-100 bg-surface p-5 text-left transition hover:border-accent">
             <div className="min-w-0">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <p className="font-display text-sm font-semibold text-ink">{q.name}</p>
                 <StatusPill label={STATUS_LABEL[q.status]} tone={STATUS_TONE[q.status]} />
               </div>
@@ -89,16 +89,16 @@ export default function AdminOrcamentosPage() {
       {selected && (
         <Modal title={`Orçamento de ${selected.name}`} onClose={() => setSelected(null)}>
           <div className="space-y-4 text-sm">
-            <p className="text-graphite-600">{selected.description}</p>
-            <div className="grid grid-cols-2 gap-3 text-xs text-graphite-500">
-              <p className="col-span-2"><strong className="text-ink">Serviço:</strong> {QUOTE_SERVICE_LABEL[selected.serviceType]}</p>
+            <p className="break-words text-graphite-600">{selected.description}</p>
+            <div className="grid grid-cols-1 gap-2 text-xs text-graphite-500 sm:grid-cols-2 sm:gap-3">
+              <p className="sm:col-span-2"><strong className="text-ink">Serviço:</strong> {QUOTE_SERVICE_LABEL[selected.serviceType]}</p>
               <p><strong className="text-ink">WhatsApp:</strong> {selected.whatsapp}</p>
-              <p><strong className="text-ink">E-mail:</strong> {selected.email}</p>
+              <p className="break-all"><strong className="text-ink">E-mail:</strong> {selected.email}</p>
               <p><strong className="text-ink">Quantidade:</strong> {selected.quantity}</p>
               <p><strong className="text-ink">Tamanho:</strong> {selected.approxSize}</p>
               <p><strong className="text-ink">Cor:</strong> {selected.color}</p>
               <p><strong className="text-ink">Material:</strong> {selected.material}</p>
-              <p className="col-span-2"><strong className="text-ink">Prazo desejado:</strong> {selected.desiredDeadline}</p>
+              <p className="sm:col-span-2"><strong className="text-ink">Prazo desejado:</strong> {selected.desiredDeadline}</p>
             </div>
             {selected.files.length > 0 && (
               <div>
@@ -106,7 +106,7 @@ export default function AdminOrcamentosPage() {
                 <ul className="space-y-1">
                   {selected.files.map((f) => (
                     <li key={f.id} className="flex items-center gap-2 rounded-lg bg-graphite-100/70 px-3 py-2 text-xs text-graphite-600">
-                      <Paperclip size={12} /> {f.name} · {f.sizeKb} KB
+                      <Paperclip size={12} className="shrink-0" /> <span className="truncate">{f.name} · {f.sizeKb} KB</span>
                     </li>
                   ))}
                 </ul>

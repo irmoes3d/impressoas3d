@@ -78,6 +78,7 @@ body {
 input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
 textarea,
 select {
+  background-color: var(--paper);
   color: var(--ink);
 }
 

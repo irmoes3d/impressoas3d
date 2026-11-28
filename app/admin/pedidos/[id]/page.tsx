@@ -50,7 +50,7 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ id:
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-2xl font-bold text-ink">Pedido {order.code}</h1>
-          <p className="text-sm text-graphite-400">{order.customerName} · {order.customerEmail} · {order.customerPhone}</p>
+          <p className="break-words text-sm text-graphite-400">{order.customerName} · {order.customerEmail} · {order.customerPhone}</p>
         </div>
         <p className="font-display text-xl font-bold text-ink">{formatBRL(order.total)}</p>
       </div>

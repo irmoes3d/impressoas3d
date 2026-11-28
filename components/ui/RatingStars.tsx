@@ -9,7 +9,7 @@ export function RatingStars({ value, size = 14 }: { value: number; size?: number
           <Star
             key={i}
             size={size}
-            className={filled ? "fill-sun text-sun" : "fill-graphite-100 text-graphite-200"}
+            className={filled ? "fill-sun text-sun" : "fill-graphite-200 text-graphite-300"}
           />
         );
       })}

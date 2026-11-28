@@ -24,7 +24,7 @@ export function HowItWorks({ compact = false }: { compact?: boolean }) {
               <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-accent-100 text-accent">
                 <step.icon size={19} strokeWidth={1.8} />
               </span>
-              <span className="absolute right-5 top-5 font-display text-2xl font-bold text-graphite-200">
+              <span className="absolute right-5 top-5 font-display text-2xl font-bold text-accent/25">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="font-display text-sm font-semibold text-ink">{step.title}</h3>

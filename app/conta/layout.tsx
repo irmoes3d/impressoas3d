@@ -33,7 +33,7 @@ export default function ContaLayout({ children }: { children: React.ReactNode })
     <div className="container-page py-10">
       <h1 className="mb-8 font-display text-2xl font-bold text-ink">Olá, {name}</h1>
       <div className="grid gap-8 lg:grid-cols-[220px_1fr]">
-        <nav className="flex gap-2 overflow-x-auto lg:flex-col lg:overflow-visible">
+        <nav className="no-scrollbar flex min-w-0 gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible">
           {NAV.map((item) => (
             <Link
               key={item.href}
@@ -55,7 +55,7 @@ export default function ContaLayout({ children }: { children: React.ReactNode })
             <LogOut size={16} /> Sair
           </button>
         </nav>
-        <div>{children}</div>
+        <div className="min-w-0">{children}</div>
       </div>
     </div>
   );

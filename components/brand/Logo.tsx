@@ -24,7 +24,7 @@ export function Logo({
       width={size}
       height={size}
       preload={priority}
-      className="shrink-0 object-contain drop-shadow-[0_0_14px_rgba(69,220,19,0.22)]"
+      className="h-auto max-w-full shrink-0 object-contain drop-shadow-[0_0_14px_rgba(69,220,19,0.22)]"
     />
   );
 

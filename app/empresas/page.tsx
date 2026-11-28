@@ -78,8 +78,8 @@ export default function EmpresasPage() {
 
 function Step({ n, title, text }: { n: string; title: string; text: string }) {
   return (
-    <div className="rounded-2xl bg-surface p-6">
-      <span className="font-display text-3xl font-bold text-graphite-200">{n}</span>
+    <div className="rounded-2xl border border-graphite-100 bg-surface p-6">
+      <span className="font-display text-3xl font-bold text-accent/25">{n}</span>
       <h3 className="mt-2 font-display text-sm font-semibold text-ink">{title}</h3>
       <p className="mt-1.5 text-sm text-graphite-500">{text}</p>
     </div>

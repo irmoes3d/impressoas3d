@@ -43,7 +43,7 @@ export default function ProjetosPersonalizadosPage() {
               <p className="text-xs text-graphite-400">{q.whatsapp} · {formatDate(q.createdAt.slice(0, 10))}</p>
               <p className="mt-2 line-clamp-3 text-sm text-graphite-600">{q.description}</p>
               {q.files.length > 0 && (
-                <p className="mt-2 flex items-center gap-1 text-xs text-graphite-400"><Paperclip size={12} /> {q.files.map((f) => f.name).join(", ")}</p>
+                <p className="mt-2 flex min-w-0 items-center gap-1 break-all text-xs text-graphite-400"><Paperclip size={12} className="shrink-0" /> {q.files.map((f) => f.name).join(", ")}</p>
               )}
               <button onClick={() => moveToAnalysis(q.id)} className="mt-3 rounded-full bg-surface-2 border border-accent/35 px-4 py-2 text-xs font-semibold text-ink hover:border-accent hover:text-on-accent hover:bg-accent">
                 Mover para análise

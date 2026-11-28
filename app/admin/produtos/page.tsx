@@ -74,10 +74,10 @@ export default function AdminProdutosPage() {
           <h1 className="font-display text-2xl font-bold text-ink">Produtos</h1>
           <p className="text-sm text-graphite-400">{products.length} produtos cadastrados</p>
         </div>
-        <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2 rounded-xl border border-graphite-200 bg-surface px-3 py-2">
-            <Search size={15} className="text-graphite-400" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar produto ou SKU" className="w-48 text-sm outline-none" />
+        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <div className="flex min-w-0 flex-1 items-center gap-2 rounded-xl border border-graphite-200 bg-surface px-3 py-2 sm:flex-initial">
+            <Search size={15} className="shrink-0 text-graphite-400" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar produto ou SKU" className="min-w-0 w-full bg-transparent text-sm outline-none sm:w-48" />
           </div>
           <button onClick={() => setCreating(true)} className="flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-600">
             <Plus size={15} /> Novo produto

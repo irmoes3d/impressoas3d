@@ -144,15 +144,15 @@ export function ProductForm({ initial, onSave, saving = false }: { initial: Prod
         </div>
         <div className="space-y-2">
           {product.customFields.map((f) => (
-            <div key={f.id} className="flex items-center gap-2">
-              <input value={f.label} onChange={(e) => updateField(f.id, { label: e.target.value })} className="input flex-1" placeholder="Rótulo" />
+            <div key={f.id} className="flex flex-wrap items-center gap-2 sm:flex-nowrap">
+              <input value={f.label} onChange={(e) => updateField(f.id, { label: e.target.value })} className="input min-w-[140px] flex-1" placeholder="Rótulo" />
               <select value={f.type} onChange={(e) => updateField(f.id, { type: e.target.value as FieldType })} className="input w-32">
                 {FIELD_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
               </select>
               <label className="flex items-center gap-1 text-xs text-graphite-500">
                 <input type="checkbox" checked={f.required} onChange={(e) => updateField(f.id, { required: e.target.checked })} className="accent-accent" /> obrigatório
               </label>
-              <button type="button" onClick={() => removeField(f.id)} className="text-graphite-300 hover:text-danger"><Trash2 size={15} /></button>
+              <button type="button" onClick={() => removeField(f.id)} className="text-graphite-400 hover:text-danger"><Trash2 size={15} /></button>
             </div>
           ))}
         </div>

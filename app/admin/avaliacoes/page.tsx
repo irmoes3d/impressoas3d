@@ -32,14 +32,14 @@ export default function AdminAvaliacoesPage() {
         {reviews.map((r) => {
           return (
             <div key={r.id} className={`flex items-start justify-between rounded-2xl border p-5 ${r.approved ? "border-graphite-100 bg-surface" : "border-danger/30 bg-danger/5"}`}>
-              <div>
-                <div className="flex items-center gap-2">
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
                   <p className="text-sm font-semibold text-ink">{r.customerName}</p>
                   <RatingStars value={r.rating} />
                   <span className="text-xs text-graphite-400">{formatDate(r.createdAt)}</span>
                 </div>
                 <p className="mt-1 text-xs text-graphite-400">Produto: {r.productId}</p>
-                <p className="mt-2 text-sm text-graphite-600">{r.comment}</p>
+                <p className="mt-2 break-words text-sm text-graphite-600">{r.comment}</p>
               </div>
               <div className="flex shrink-0 gap-1.5">
                 {r.approved ? (

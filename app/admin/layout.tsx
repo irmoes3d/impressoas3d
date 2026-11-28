@@ -21,15 +21,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     <AdminGate>
       <div className="min-h-screen bg-graphite-100/40 lg:grid lg:grid-cols-[260px_1fr]">
         <aside className="hidden lg:block">
-          <div className="sticky top-0 h-screen">
+          <div className="sticky top-0 h-dvh">
             <AdminSidebar onExit={exitAdmin} />
           </div>
         </aside>
 
         {open && (
-          <div className="fixed inset-0 z-50 lg:hidden">
-            <div className="absolute inset-0 bg-black/75" onClick={() => setOpen(false)} />
-            <div className="absolute left-0 top-0 h-full w-72">
+          <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu administrativo">
+            <div className="fixed inset-0 bg-black/80 backdrop-blur-xs" onClick={() => setOpen(false)} />
+            <div className="fixed left-0 top-0 z-10 h-dvh w-72 max-w-[85vw]">
               <AdminSidebar onNavigate={() => setOpen(false)} onExit={exitAdmin} />
             </div>
           </div>
