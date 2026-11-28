@@ -43,12 +43,12 @@ function hashSeed(seed: string) {
   return Math.abs(h);
 }
 
-const PALETTES = [
-  ["#2f5bff", "#e8edff"],
-  ["#ff8a1e", "#fff1e2"],
-  ["#14171b", "#e3e5e8"],
-  ["#7c3aed", "#efe6ff"],
-  ["#16a34a", "#e5f7ec"],
+const PALETTES: [string, string, string][] = [
+  ["#45dc13", "#0c150f", "#050a06"],
+  ["#cfd6dc", "#111618", "#070a08"],
+  ["#22c55e", "#0a140e", "#050a06"],
+  ["#9aa6b2", "#101517", "#070a08"],
+  ["#58f224", "#0d1810", "#050a06"],
 ];
 
 interface ProductPlaceholderProps {
@@ -62,7 +62,7 @@ interface ProductPlaceholderProps {
 /** Ilustração gerada (sem fotos reais): camadas concêntricas inspiradas em impressão 3D. */
 export function ProductPlaceholder({ seed, alt, categorySlug, className, style }: ProductPlaceholderProps) {
   const h = hashSeed(seed);
-  const [accent, tint] = PALETTES[h % PALETTES.length];
+  const [accent, tint, iconFg] = PALETTES[h % PALETTES.length];
   const rotate = h % 24;
   const Icon = (categorySlug && CATEGORY_ICON[categorySlug]) || Box;
   const layers = 5 + (h % 4);
@@ -83,19 +83,19 @@ export function ProductPlaceholder({ seed, alt, categorySlug, className, style }
               rx={18}
               fill="none"
               stroke={accent}
-              strokeOpacity={0.16 + (i / layers) * 0.5}
-              strokeWidth={3}
+              strokeOpacity={0.14 + (i / layers) * 0.45}
+              strokeWidth={2.5}
             />
           );
         })}
       </g>
-      <g className="layer-lines" opacity="0.35">
+      <g className="layer-lines" opacity="0.5">
         <rect width="400" height="400" fill="transparent" />
       </g>
       <circle cx="200" cy="200" r="46" fill={accent} />
       <foreignObject x="168" y="168" width="64" height="64">
         <div style={{ width: 64, height: 64, display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <Icon color="white" size={30} strokeWidth={1.8} />
+          <Icon color={iconFg} size={30} strokeWidth={2} />
         </div>
       </foreignObject>
     </svg>

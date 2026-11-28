@@ -64,18 +64,18 @@ export default function AdminDashboardPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-graphite-100 bg-white p-5">
+        <div className="rounded-2xl border border-graphite-100 bg-surface p-5">
           <h2 className="mb-4 font-display text-sm font-semibold text-ink">Vendas nos últimos 30 dias</h2>
           <SalesChart data={sales} />
         </div>
-        <div className="rounded-2xl border border-graphite-100 bg-white p-5">
+        <div className="rounded-2xl border border-graphite-100 bg-surface p-5">
           <h2 className="mb-4 font-display text-sm font-semibold text-ink">Produtos mais vendidos</h2>
           <TopProductsChart data={topProducts} />
         </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-graphite-100 bg-white p-5">
+        <div className="rounded-2xl border border-graphite-100 bg-surface p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-sm font-semibold text-ink">Orçamentos em aberto</h2>
             <Link href="/admin/orcamentos" className="text-xs font-semibold text-accent hover:underline">Ver todos</Link>
@@ -94,7 +94,7 @@ export default function AdminDashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-2xl border border-graphite-100 bg-white p-5">
+        <div className="rounded-2xl border border-graphite-100 bg-surface p-5">
           <div className="mb-4 flex items-center justify-between">
             <h2 className="font-display text-sm font-semibold text-ink">Pagamentos pendentes</h2>
             <Link href="/admin/financeiro" className="text-xs font-semibold text-accent hover:underline">Ver financeiro</Link>

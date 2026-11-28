@@ -30,19 +30,19 @@ export default function SobrePage() {
             como ideia possa ganhar forma.
           </p>
         </div>
-        <div className="flex items-center justify-center rounded-[2rem] bg-graphite-900 p-10">
-          <Logo href={null} size={240} />
+        <div className="flex items-center justify-center rounded-[2rem] border border-accent/20 bg-surface p-10 shadow-[0_0_50px_rgba(69,220,19,0.08)]">
+          <Logo variant="full" href={null} size={300} />
         </div>
       </section>
 
-      <section className="bg-graphite-100/50 py-14">
+      <section className="border-y border-graphite-100 bg-graphite-100/50 py-14">
         <div className="container-page grid gap-4 sm:grid-cols-3">
           {[
             { icon: Sparkles, title: "O lado criativo", text: "Modelagem, personalização e design de cada peça — pensando em como fazer sua ideia ganhar forma." },
             { icon: Printer, title: "O lado técnico", text: "Calibração, materiais e controle de qualidade em cada impressora, camada por camada." },
             { icon: Ruler, title: "Sob medida", text: "Nenhum projeto é grande ou pequeno demais — trabalhamos peça a peça, com atenção aos detalhes." },
           ].map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-2xl bg-white p-6">
+            <div key={title} className="rounded-2xl border border-graphite-100 bg-surface p-6">
               <Icon size={22} className="mb-3 text-accent" />
               <h3 className="font-display text-sm font-semibold text-ink">{title}</h3>
               <p className="mt-1.5 text-sm text-graphite-500">{text}</p>
@@ -58,7 +58,7 @@ export default function SobrePage() {
         </div>
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {["oficina-1", "oficina-2", "impressoras-fila", "acabamento-peca"].map((seed) => (
-            <div key={seed} className="aspect-square overflow-hidden rounded-2xl bg-graphite-100">
+            <div key={seed} className="aspect-square overflow-hidden rounded-2xl border border-graphite-100 bg-surface">
               <ProductPlaceholder seed={seed} alt="Bastidores da produção" className="h-full w-full" />
             </div>
           ))}

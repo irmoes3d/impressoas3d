@@ -54,7 +54,7 @@ export function AdminTeamManager() {
   const staffCount = staff.filter((s) => s.role === "funcionario").length;
 
   return (
-    <div className="space-y-4 rounded-2xl border border-graphite-100 bg-white p-6">
+    <div className="space-y-4 rounded-2xl border border-graphite-100 bg-surface p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="font-display text-lg font-semibold text-ink">Administradores</h2>
@@ -80,7 +80,7 @@ export function AdminTeamManager() {
         <button
           type="submit"
           disabled={pending}
-          className="flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent-600 disabled:opacity-60"
+          className="flex items-center justify-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-600 disabled:opacity-60"
         >
           {pending ? <Loader2 size={15} className="animate-spin" /> : <UserPlus size={15} />} Adicionar
         </button>

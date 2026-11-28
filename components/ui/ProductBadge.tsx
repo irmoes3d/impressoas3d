@@ -7,9 +7,9 @@ const LABEL: Record<NonNullable<ProductBadge>, string> = {
 };
 
 const CLASS: Record<NonNullable<ProductBadge>, string> = {
-  "mais-vendido": "bg-ink text-white",
-  novo: "bg-accent text-white",
-  oferta: "bg-sun text-white",
+  "mais-vendido": "border border-metal/30 bg-surface-2/95 text-metal backdrop-blur-xs",
+  novo: "bg-accent text-on-accent font-bold",
+  oferta: "bg-sun text-on-accent font-bold",
 };
 
 export function ProductBadgePill({ badge }: { badge: ProductBadge }) {

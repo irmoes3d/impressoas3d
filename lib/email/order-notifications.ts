@@ -46,7 +46,7 @@ function message(input: NotificationInput) {
     ? `<p><strong>Código de rastreamento:</strong> ${escapeHtml(input.trackingCode)}</p>` : "";
   return {
     subject,
-    html: `<div style="font-family:Arial,sans-serif;color:#172033;line-height:1.6"><h1 style="font-size:22px">${headline}</h1><p>Olá, ${escapeHtml(input.customerName)}.</p><p>O pedido <strong>${escapeHtml(input.orderCode)}</strong> agora está com o status <strong>${escapeHtml(statusLabel)}</strong>.</p>${tracking}<p>Acompanhe o pedido somente pelo site oficial. Nunca faça pagamentos por links ou códigos recebidos por e-mail.</p><p>2 Irmãos Impressões 3D</p></div>`,
+    html: `<div style="font-family:Arial,sans-serif;background:#0b100d;color:#f1f5f2;padding:24px;border-radius:16px;border:1px solid #243129;line-height:1.6"><h1 style="font-size:22px;color:#45dc13;margin-top:0">${headline}</h1><p>Olá, ${escapeHtml(input.customerName)}.</p><p>O pedido <strong>${escapeHtml(input.orderCode)}</strong> agora está com o status <strong style="color:#45dc13">${escapeHtml(statusLabel)}</strong>.</p>${tracking}<p style="color:#929fa8;font-size:13px">Acompanhe o pedido somente pelo site oficial. Nunca faça pagamentos por links ou códigos recebidos por e-mail.</p><p style="color:#cfd6dc;font-weight:bold;margin-bottom:0">Irmãos 3D — Modelagem e Impressão 3D</p></div>`,
   };
 }
 

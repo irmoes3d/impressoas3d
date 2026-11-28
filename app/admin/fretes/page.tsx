@@ -27,7 +27,7 @@ export default function AdminFretesPage() {
         não é configurada, o checkout usa esses valores base por região + peso do pedido.
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-graphite-100 bg-white">
+      <div className="overflow-hidden rounded-2xl border border-graphite-100 bg-surface">
         <table className="w-full text-left text-sm">
           <thead className="bg-graphite-100/60 text-xs uppercase tracking-wide text-graphite-400">
             <tr><th className="px-4 py-3">Região</th><th className="px-4 py-3">Valor base (PAC)</th></tr>
@@ -50,12 +50,12 @@ export default function AdminFretesPage() {
         </table>
       </div>
 
-      <div className="rounded-2xl border border-graphite-100 bg-white p-5">
+      <div className="rounded-2xl border border-graphite-100 bg-surface p-5">
         <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-graphite-400">Frete grátis a partir de (R$)</label>
         <input type="number" value={freeShippingMin} onChange={(e) => setFreeShippingMin(Number(e.target.value))} className="w-40 rounded-xl border border-graphite-200 px-3 py-2 text-sm outline-none focus:border-accent" />
       </div>
 
-      <button className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-accent-600">Salvar configurações</button>
+      <button className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-600">Salvar configurações</button>
     </div>
   );
 }

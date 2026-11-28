@@ -63,22 +63,22 @@ export function AuthForms() {
   return (
     <div className="container-page grid gap-10 py-14 lg:grid-cols-2 lg:items-center">
       <div className="hidden justify-center lg:flex">
-        <div className="flex items-center justify-center rounded-[2rem] bg-graphite-900 p-10">
-          <Logo href={null} size={220} />
+        <div className="flex items-center justify-center rounded-[2rem] border border-accent/20 bg-surface p-10 shadow-[0_0_50px_rgba(69,220,19,0.08)]">
+          <Logo variant="full" href={null} size={280} />
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-sm">
+      <div className="mx-auto w-full max-w-sm rounded-3xl border border-graphite-100 bg-surface p-6 sm:p-8">
         <div className="mb-6 flex rounded-full bg-graphite-100 p-1">
           <button
             onClick={() => setMode("login")}
-            className={`flex-1 rounded-full py-2.5 text-sm font-semibold transition ${mode === "login" ? "bg-white shadow-sm text-ink" : "text-graphite-500"}`}
+            className={`flex-1 rounded-full py-2.5 text-sm font-semibold transition ${mode === "login" ? "bg-surface-2 text-accent shadow-sm" : "text-graphite-500 hover:text-ink"}`}
           >
             Entrar
           </button>
           <button
             onClick={() => setMode("signup")}
-            className={`flex-1 rounded-full py-2.5 text-sm font-semibold transition ${mode === "signup" ? "bg-white shadow-sm text-ink" : "text-graphite-500"}`}
+            className={`flex-1 rounded-full py-2.5 text-sm font-semibold transition ${mode === "signup" ? "bg-surface-2 text-accent shadow-sm" : "text-graphite-500 hover:text-ink"}`}
           >
             Criar conta
           </button>
@@ -86,10 +86,10 @@ export function AuthForms() {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           {mode === "signup" && (
-            <input required placeholder="Nome completo" value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-xl border border-graphite-200 px-4 py-2.5 text-sm outline-none focus:border-accent" />
+            <input required placeholder="Nome completo" value={name} onChange={(e) => setName(e.target.value)} className="w-full rounded-xl border border-graphite-200 bg-paper px-4 py-2.5 text-sm text-ink outline-none focus:border-accent" />
           )}
-          <input required type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-xl border border-graphite-200 px-4 py-2.5 text-sm outline-none focus:border-accent" />
-          <input required type="password" minLength={6} placeholder="Senha" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl border border-graphite-200 px-4 py-2.5 text-sm outline-none focus:border-accent" />
+          <input required type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-xl border border-graphite-200 bg-paper px-4 py-2.5 text-sm text-ink outline-none focus:border-accent" />
+          <input required type="password" minLength={6} placeholder="Senha" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl border border-graphite-200 bg-paper px-4 py-2.5 text-sm text-ink outline-none focus:border-accent" />
 
           {mode === "login" && (
             <button type="button" onClick={requestPasswordReset} disabled={loading} className="text-sm font-medium text-accent hover:underline disabled:opacity-60">
@@ -100,7 +100,7 @@ export function AuthForms() {
           {error && <p className="text-sm text-danger">{error}</p>}
           {info && <p className="text-sm text-ok">{info}</p>}
 
-          <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-semibold text-white hover:bg-accent disabled:opacity-60">
+          <button type="submit" disabled={loading} className="neon-glow flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3 text-sm font-bold text-on-accent transition hover:bg-accent-600 disabled:opacity-60">
             {loading ? <Loader2 size={16} className="animate-spin" /> : mode === "login" ? <LogIn size={16} /> : <UserPlus size={16} />}
             {mode === "login" ? "Entrar" : "Criar minha conta"}
           </button>

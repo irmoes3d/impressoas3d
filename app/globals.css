@@ -1,40 +1,59 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #0b0d10;
-  --graphite-900: #14171b;
-  --graphite-800: #1c2026;
-  --graphite-700: #2a2f37;
-  --graphite-600: #3d434d;
-  --graphite-400: #6b7280;
-  --graphite-200: #e3e5e8;
-  --graphite-100: #f0f1f3;
-  --paper: #ffffff;
-  --accent: #2f5bff;
-  --accent-600: #2547d6;
-  --accent-100: #e8edff;
-  --sun: #ff8a1e;
-  --sun-100: #fff1e2;
-  --ok: #16a34a;
-  --danger: #dc2626;
+  --paper: #070a08;
+  --surface: #101612;
+  --surface-2: #161f1a;
+  --ink: #f1f5f2;
+  --on-accent: #050a06;
+  --metal: #cfd6dc;
+
+  --graphite-950: #040605;
+  --graphite-900: #0b100d;
+  --graphite-800: #121915;
+  --graphite-700: #d6dde2;
+  --graphite-600: #b5c0c7;
+  --graphite-500: #929fa8;
+  --graphite-400: #76848e;
+  --graphite-300: #46564c;
+  --graphite-200: #243129;
+  --graphite-100: #17201b;
+
+  --accent: #45dc13;
+  --accent-600: #58f224;
+  --accent-100: rgba(69, 220, 19, 0.14);
+  --accent-50: rgba(69, 220, 19, 0.08);
+
+  --sun: #f59e0b;
+  --sun-100: rgba(245, 158, 11, 0.14);
+  --ok: #22c55e;
+  --danger: #ef4444;
 
   --background: var(--paper);
   --foreground: var(--ink);
 }
 
 @theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
   --color-ink: var(--ink);
+  --color-on-accent: var(--on-accent);
+  --color-metal: var(--metal);
+  --color-graphite-950: var(--graphite-950);
   --color-graphite-900: var(--graphite-900);
   --color-graphite-800: var(--graphite-800);
   --color-graphite-700: var(--graphite-700);
   --color-graphite-600: var(--graphite-600);
+  --color-graphite-500: var(--graphite-500);
   --color-graphite-400: var(--graphite-400);
+  --color-graphite-300: var(--graphite-300);
   --color-graphite-200: var(--graphite-200);
   --color-graphite-100: var(--graphite-100);
-  --color-paper: var(--paper);
   --color-accent: var(--accent);
   --color-accent-600: var(--accent-600);
   --color-accent-100: var(--accent-100);
+  --color-accent-50: var(--accent-50);
   --color-sun: var(--sun);
   --color-sun-100: var(--sun-100);
   --color-ok: var(--ok);
@@ -47,6 +66,7 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
@@ -55,19 +75,35 @@ body {
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
+input:not([type="checkbox"]):not([type="radio"]):not([type="color"]):not([type="file"]),
+textarea,
+select {
+  color: var(--ink);
+}
+
+select,
+select option {
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
 ::selection {
   background: var(--accent);
-  color: white;
+  color: var(--on-accent);
 }
 
 .layer-lines {
   background-image: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.05) 0px,
-    rgba(255, 255, 255, 0.05) 1px,
+    rgba(69, 220, 19, 0.045) 0px,
+    rgba(69, 220, 19, 0.045) 1px,
     transparent 1px,
     transparent 7px
   );
+}
+
+.neon-glow {
+  box-shadow: 0 0 22px rgba(69, 220, 19, 0.28);
 }
 
 .container-page {

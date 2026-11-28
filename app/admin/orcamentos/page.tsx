@@ -45,7 +45,7 @@ export default function AdminOrcamentosPage() {
           <button
             onClick={() => setFilter("abertos")}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-              filter === "abertos" ? "bg-ink text-white" : "bg-graphite-100 text-graphite-500 hover:bg-graphite-200"
+              filter === "abertos" ? "bg-accent font-bold text-on-accent" : "bg-graphite-100 text-graphite-500 hover:bg-graphite-200"
             }`}
           >
             Em aberto ({openCount})
@@ -53,7 +53,7 @@ export default function AdminOrcamentosPage() {
           <button
             onClick={() => setFilter("todos")}
             className={`rounded-full px-4 py-1.5 text-xs font-semibold transition ${
-              filter === "todos" ? "bg-ink text-white" : "bg-graphite-100 text-graphite-500 hover:bg-graphite-200"
+              filter === "todos" ? "bg-accent font-bold text-on-accent" : "bg-graphite-100 text-graphite-500 hover:bg-graphite-200"
             }`}
           >
             Todos ({quotes.length})
@@ -63,7 +63,7 @@ export default function AdminOrcamentosPage() {
 
       <div className="grid gap-3">
         {list.map((q) => (
-          <button key={q.id} onClick={() => setSelected(q)} className="flex items-center justify-between rounded-2xl border border-graphite-100 bg-white p-5 text-left transition hover:border-accent">
+          <button key={q.id} onClick={() => setSelected(q)} className="flex items-center justify-between rounded-2xl border border-graphite-100 bg-surface p-5 text-left transition hover:border-accent">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <p className="font-display text-sm font-semibold text-ink">{q.name}</p>

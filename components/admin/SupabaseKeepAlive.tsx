@@ -23,7 +23,7 @@ export function SupabaseKeepAlive() {
   }, [state]);
 
   return (
-    <div className="space-y-4 rounded-2xl border border-graphite-100 bg-white p-6">
+    <div className="space-y-4 rounded-2xl border border-graphite-100 bg-surface p-6">
       <div>
         <h2 className="font-display text-lg font-semibold text-ink">Manter Supabase ativo</h2>
         <p className="mt-1 text-xs text-graphite-400">
@@ -36,7 +36,7 @@ export function SupabaseKeepAlive() {
         <button
           type="submit"
           disabled={pending}
-          className="flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white hover:bg-accent disabled:opacity-60"
+          className="flex items-center gap-2 rounded-full bg-surface-2 border border-accent/35 px-5 py-2.5 text-sm font-semibold text-ink hover:border-accent hover:text-on-accent hover:bg-accent disabled:opacity-60"
         >
           <RefreshCw size={15} className={pending ? "animate-spin" : ""} /> {pending ? "Disparando..." : "Disparar agora"}
         </button>

@@ -59,7 +59,7 @@ export function ReviewsSection({ productId, initialReviews }: { productId: strin
             <span className="text-sm text-graphite-500">{avg.toFixed(1)} de 5 · {reviews.length} avaliações</span>
           </div>
         </div>
-        <button onClick={() => setOpen((v) => !v)} className="rounded-full border border-ink px-5 py-2.5 text-sm font-semibold text-ink hover:bg-ink hover:text-white">
+        <button onClick={() => setOpen((v) => !v)} className="rounded-full border border-graphite-200 bg-surface px-5 py-2.5 text-sm font-semibold text-ink hover:border-accent hover:text-accent">
           Avaliar produto
         </button>
       </div>
@@ -94,7 +94,7 @@ export function ReviewsSection({ productId, initialReviews }: { productId: strin
             placeholder="Conte como foi sua experiência com o produto"
             className="w-full resize-none rounded-xl border border-graphite-200 px-4 py-2.5 text-sm outline-none focus:border-accent"
           />
-          <button type="submit" className="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white">
+          <button type="submit" className="rounded-full bg-accent px-5 py-2.5 text-sm font-semibold font-bold text-on-accent">
             Enviar avaliação
           </button>
         </form>

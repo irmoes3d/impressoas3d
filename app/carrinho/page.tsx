@@ -24,7 +24,7 @@ export default function CarrinhoPage() {
         <ShoppingBag size={48} className="text-graphite-300" />
         <h1 className="font-display text-2xl font-bold text-ink">Seu carrinho está vazio</h1>
         <p className="text-sm text-graphite-400">Que tal dar uma olhada nos nossos produtos?</p>
-        <Link href="/produtos" className="mt-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white hover:bg-accent-600">
+        <Link href="/produtos" className="mt-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-on-accent hover:bg-accent-600">
           Ver produtos
         </Link>
       </div>
@@ -96,7 +96,7 @@ export default function CarrinhoPage() {
               />
               <button
                 onClick={() => applyCoupon(couponInput)}
-                className="flex items-center gap-1 whitespace-nowrap rounded-xl bg-ink px-4 text-sm font-semibold text-white"
+                className="flex items-center gap-1 whitespace-nowrap rounded-xl bg-surface-2 border border-accent/35 px-4 text-sm font-semibold text-ink hover:border-accent hover:text-on-accent"
               >
                 <Tag size={14} /> Aplicar
               </button>
@@ -130,7 +130,7 @@ export default function CarrinhoPage() {
 
           <button
             onClick={() => router.push("/checkout")}
-            className="w-full rounded-full bg-accent py-3.5 text-sm font-semibold text-white transition hover:bg-accent-600"
+            className="w-full rounded-full bg-accent py-3.5 text-sm font-semibold text-on-accent transition hover:bg-accent-600"
           >
             Finalizar compra
           </button>

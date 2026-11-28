@@ -34,16 +34,16 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-graphite-100 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-graphite-100 bg-paper/90 backdrop-blur-md">
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Logo size={44} priority />
+        <Logo size={48} variant="mark" priority />
 
         <nav className="hidden items-center gap-6 lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-graphite-600 transition hover:text-ink"
+              className="text-sm font-medium text-graphite-600 transition hover:text-accent"
             >
               {item.label}
             </Link>
@@ -54,25 +54,25 @@ export function Header() {
           <button
             aria-label="Buscar"
             onClick={() => setSearchOpen((v) => !v)}
-            className="hidden h-10 w-10 items-center justify-center rounded-full text-graphite-600 transition hover:bg-graphite-100 sm:flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-full text-graphite-600 transition hover:bg-graphite-100 hover:text-accent sm:flex"
           >
             <Search size={19} />
           </button>
           <Link
             href="/conta"
             aria-label="Minha conta"
-            className="hidden h-10 w-10 items-center justify-center rounded-full text-graphite-600 transition hover:bg-graphite-100 sm:flex"
+            className="hidden h-10 w-10 items-center justify-center rounded-full text-graphite-600 transition hover:bg-graphite-100 hover:text-accent sm:flex"
           >
             <User size={19} />
           </Link>
           <Link
             href="/conta/favoritos"
             aria-label="Favoritos"
-            className="relative hidden h-10 w-10 items-center justify-center rounded-full text-graphite-600 transition hover:bg-graphite-100 sm:flex"
+            className="relative hidden h-10 w-10 items-center justify-center rounded-full text-graphite-600 transition hover:bg-graphite-100 hover:text-accent sm:flex"
           >
             <Heart size={19} />
             {ids.length > 0 && (
-              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white">
+              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-on-accent">
                 {ids.length}
               </span>
             )}
@@ -80,11 +80,11 @@ export function Header() {
           <Link
             href="/carrinho"
             aria-label="Carrinho"
-            className="relative flex h-10 w-10 items-center justify-center rounded-full text-graphite-600 transition hover:bg-graphite-100"
+            className="relative flex h-10 w-10 items-center justify-center rounded-full text-graphite-600 transition hover:bg-graphite-100 hover:text-accent"
           >
             <ShoppingCart size={19} />
             {count > 0 && (
-              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-white">
+              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[10px] font-bold text-on-accent">
                 {count}
               </span>
             )}
@@ -92,7 +92,7 @@ export function Header() {
 
           <Link
             href="/personalizados"
-            className="ml-2 hidden items-center rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-accent-600 xl:inline-flex"
+            className="neon-glow ml-2 hidden items-center rounded-full bg-accent px-4 py-2.5 text-sm font-bold text-on-accent transition hover:bg-accent-600 xl:inline-flex"
           >
             Peça seu projeto personalizado
           </Link>
@@ -108,7 +108,7 @@ export function Header() {
       </div>
 
       {searchOpen && (
-        <div className="border-t border-graphite-100 bg-white">
+        <div className="border-t border-graphite-100 bg-surface">
           <form onSubmit={submitSearch} className="container-page flex items-center gap-2 py-3">
             <Search size={18} className="text-graphite-400" />
             <input
@@ -116,9 +116,9 @@ export function Header() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Buscar produtos, categorias..."
-              className="w-full bg-transparent text-sm outline-none placeholder:text-graphite-400"
+              className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-graphite-400"
             />
-            <button type="submit" className="text-sm font-semibold text-accent">
+            <button type="submit" className="text-sm font-semibold text-accent hover:text-accent-600">
               Buscar
             </button>
           </form>
@@ -127,11 +127,11 @@ export function Header() {
 
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-ink/40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-0 flex h-full w-[82%] max-w-sm flex-col gap-1 bg-white p-5 shadow-2xl animate-fade-up">
+          <div className="absolute inset-0 bg-black/75 backdrop-blur-xs" onClick={() => setOpen(false)} />
+          <div className="absolute right-0 top-0 flex h-full w-[82%] max-w-sm flex-col gap-1 border-l border-graphite-100 bg-surface p-5 shadow-2xl animate-fade-up">
             <div className="mb-4 flex items-center justify-between">
-              <Logo size={40} />
-              <button aria-label="Fechar menu" onClick={() => setOpen(false)} className="rounded-full p-2 hover:bg-graphite-100">
+              <Logo size={44} variant="mark" />
+              <button aria-label="Fechar menu" onClick={() => setOpen(false)} className="rounded-full p-2 text-graphite-500 hover:bg-graphite-100 hover:text-ink">
                 <X size={20} />
               </button>
             </div>
@@ -140,22 +140,22 @@ export function Header() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-xl px-3 py-3 text-base font-medium text-graphite-700 hover:bg-graphite-100"
+                className="rounded-xl px-3 py-3 text-base font-medium text-graphite-700 hover:bg-graphite-100 hover:text-accent"
               >
                 {item.label}
               </Link>
             ))}
             <div className="my-2 h-px bg-graphite-100" />
-            <Link href="/conta" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-base font-medium text-graphite-700 hover:bg-graphite-100">
+            <Link href="/conta" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-base font-medium text-graphite-700 hover:bg-graphite-100 hover:text-accent">
               Minha conta
             </Link>
-            <Link href="/conta/favoritos" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-base font-medium text-graphite-700 hover:bg-graphite-100">
+            <Link href="/conta/favoritos" onClick={() => setOpen(false)} className="rounded-xl px-3 py-3 text-base font-medium text-graphite-700 hover:bg-graphite-100 hover:text-accent">
               Favoritos ({ids.length})
             </Link>
             <Link
               href="/personalizados"
               onClick={() => setOpen(false)}
-              className="mt-3 inline-flex items-center justify-center rounded-full bg-accent px-4 py-3 text-sm font-semibold text-white"
+              className="neon-glow mt-3 inline-flex items-center justify-center rounded-full bg-accent px-4 py-3 text-sm font-bold text-on-accent hover:bg-accent-600"
             >
               Peça seu projeto personalizado
             </Link>

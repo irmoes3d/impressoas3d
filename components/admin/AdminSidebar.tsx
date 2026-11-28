@@ -31,9 +31,9 @@ export function AdminSidebar({ onNavigate, onExit }: { onNavigate?: () => void; 
   const pathname = usePathname();
 
   return (
-    <div className="flex h-full flex-col bg-graphite-900 text-white">
+    <div className="flex h-full flex-col border-r border-graphite-100 bg-graphite-900 text-ink">
       <div className="flex items-center justify-between px-5 py-5">
-        <Logo href="/admin" size={38} />
+        <Logo variant="mark" href="/admin" size={44} />
         <button onClick={onNavigate} className="rounded-full p-1.5 hover:bg-white/10 lg:hidden" aria-label="Fechar menu">
           <X size={18} />
         </button>
@@ -47,7 +47,7 @@ export function AdminSidebar({ onNavigate, onExit }: { onNavigate?: () => void; 
               href={item.href}
               onClick={onNavigate}
               className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium transition ${
-                active ? "bg-accent text-white" : "text-white/65 hover:bg-white/10 hover:text-white"
+                active ? "bg-accent font-bold text-on-accent" : "text-graphite-600 hover:bg-surface hover:text-ink"
               }`}
             >
               <item.icon size={16} /> {item.label}
@@ -55,8 +55,8 @@ export function AdminSidebar({ onNavigate, onExit }: { onNavigate?: () => void; 
           );
         })}
       </nav>
-      <div className="border-t border-white/10 p-3">
-        <button onClick={onExit} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-white/65 hover:bg-white/10 hover:text-white">
+      <div className="border-t border-graphite-100 p-3">
+        <button onClick={onExit} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-graphite-600 hover:bg-surface hover:text-ink">
           <LogOut size={16} /> Sair do painel
         </button>
       </div>

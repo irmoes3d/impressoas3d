@@ -192,14 +192,14 @@ export function PurchasePanel({ product }: { product: Product }) {
         <button
           onClick={handleBuyNow}
           disabled={missingRequired}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3.5 text-sm font-semibold text-white transition hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-50"
+          className="neon-glow flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3.5 text-sm font-bold text-on-accent transition hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <Zap size={16} /> Comprar agora
         </button>
         <button
           onClick={handleAddToCart}
           disabled={missingRequired}
-          className="flex w-full items-center justify-center gap-2 rounded-full border border-ink py-3.5 text-sm font-semibold text-ink transition hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+          className="flex w-full items-center justify-center gap-2 rounded-full border border-graphite-200 bg-surface py-3.5 text-sm font-semibold text-ink transition hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ShoppingCart size={16} /> {added ? "Adicionado!" : "Adicionar ao carrinho"}
         </button>
@@ -207,7 +207,7 @@ export function PurchasePanel({ product }: { product: Product }) {
           href={buildWhatsappLink(WHATSAPP_MESSAGES.product(product.name))}
           target="_blank"
           rel="noreferrer"
-          className="flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366]/40 py-3.5 text-sm font-semibold text-[#128C4A] transition hover:bg-[#25D366]/10"
+          className="flex w-full items-center justify-center gap-2 rounded-full border border-[#25D366]/40 py-3.5 text-sm font-semibold text-[#25D366] transition hover:bg-[#25D366]/10"
         >
           <MessageCircle size={16} /> Pedir pelo WhatsApp
         </a>

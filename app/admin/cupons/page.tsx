@@ -40,12 +40,12 @@ export default function AdminCuponsPage() {
           <h1 className="font-display text-2xl font-bold text-ink">Cupons</h1>
           <p className="text-sm text-graphite-400">{coupons.length} cupons cadastrados</p>
         </div>
-        <button onClick={() => setEditing(emptyCoupon())} className="flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-600">
+        <button onClick={() => setEditing(emptyCoupon())} className="flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-600">
           <Plus size={15} /> Novo cupom
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-graphite-100 bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-graphite-100 bg-surface">
         <table className="w-full text-left text-sm">
           <thead className="bg-graphite-100/60 text-xs uppercase tracking-wide text-graphite-400">
             <tr>
@@ -98,7 +98,7 @@ export default function AdminCuponsPage() {
             <label className="flex items-center gap-2 text-sm text-graphite-600">
               <input type="checkbox" checked={editing.active} onChange={(e) => setEditing({ ...editing, active: e.target.checked })} className="accent-accent" /> Ativo
             </label>
-            <button type="submit" className="w-full rounded-full bg-accent py-2.5 text-sm font-semibold text-white">Salvar cupom</button>
+            <button type="submit" className="w-full rounded-full bg-accent py-2.5 text-sm font-semibold text-on-accent">Salvar cupom</button>
           </form>
         </Modal>
       )}

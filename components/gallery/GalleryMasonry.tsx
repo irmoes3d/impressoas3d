@@ -16,7 +16,7 @@ export function GalleryMasonry() {
             key={c.value}
             onClick={() => setFilter(c.value)}
             className={`rounded-full border px-4 py-2 text-sm font-medium transition ${
-              filter === c.value ? "border-ink bg-ink text-white" : "border-graphite-200 text-graphite-600 hover:border-ink"
+              filter === c.value ? "border-accent bg-accent font-bold text-on-accent" : "border-graphite-200 text-graphite-600 hover:border-accent"
             }`}
           >
             {c.label}

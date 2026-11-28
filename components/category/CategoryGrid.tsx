@@ -20,9 +20,9 @@ export function CategoryGrid({ categories }: { categories: Category[] }) {
           <Link
             key={cat.id}
             href={`/categorias/${cat.slug}`}
-            className="group flex flex-col items-center gap-3 rounded-2xl border border-graphite-100 bg-white p-6 text-center transition hover:-translate-y-1 hover:border-accent/30 hover:shadow-lg hover:shadow-graphite-200/40"
+            className="group flex flex-col items-center gap-3 rounded-2xl border border-graphite-100 bg-surface p-6 text-center transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-lg hover:shadow-black/40"
           >
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent-100 text-accent transition group-hover:bg-accent group-hover:text-white">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-accent/20 bg-accent-100 text-accent transition group-hover:bg-accent group-hover:text-on-accent">
               <Icon size={26} strokeWidth={1.8} />
             </span>
             <span className="font-display text-sm font-semibold text-ink">{cat.name}</span>

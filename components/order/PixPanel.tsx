@@ -5,7 +5,7 @@ import { formatBRL } from "@/lib/format";
 
 export function PixPanel({ amount, orderCode }: { amount: number; orderCode: string }) {
   return (
-    <div className="rounded-2xl border border-graphite-100 bg-white p-6 text-center">
+    <div className="rounded-2xl border border-graphite-100 bg-surface p-6 text-center">
       <ShieldCheck size={32} className="mx-auto text-accent" />
       <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-graphite-400">Pix aguardando emissão segura</p>
       <p className="mt-1 font-display text-2xl font-bold text-ink">{formatBRL(amount)}</p>

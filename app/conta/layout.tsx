@@ -39,7 +39,7 @@ export default function ContaLayout({ children }: { children: React.ReactNode })
               key={item.href}
               href={item.href}
               className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition ${
-                pathname === item.href ? "bg-ink text-white" : "text-graphite-600 hover:bg-graphite-100"
+                pathname === item.href ? "bg-accent font-bold text-on-accent" : "text-graphite-600 hover:bg-graphite-100"
               }`}
             >
               <item.icon size={16} /> {item.label}

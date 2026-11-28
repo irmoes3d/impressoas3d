@@ -139,7 +139,7 @@ export function CustomProjectForm() {
       <button
         type="submit"
         disabled={pending}
-        className="w-full rounded-full bg-accent py-3.5 text-sm font-semibold text-white transition hover:bg-accent-600 disabled:opacity-60 sm:w-auto sm:px-10"
+        className="w-full rounded-full bg-accent py-3.5 text-sm font-semibold text-on-accent transition hover:bg-accent-600 disabled:opacity-60 sm:w-auto sm:px-10"
       >
         {pending ? "Enviando..." : "Solicitar orçamento"}
       </button>

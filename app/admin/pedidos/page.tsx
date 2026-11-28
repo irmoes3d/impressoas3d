@@ -23,13 +23,13 @@ export default function AdminPedidosPage() {
           <h1 className="font-display text-2xl font-bold text-ink">Pedidos</h1>
           <p className="text-sm text-graphite-400">{orders.length} pedidos no total</p>
         </div>
-        <div className="flex items-center gap-2 rounded-xl border border-graphite-200 bg-white px-3 py-2">
+        <div className="flex items-center gap-2 rounded-xl border border-graphite-200 bg-surface px-3 py-2">
           <Search size={15} className="text-graphite-400" />
           <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar por código ou cliente" className="w-56 text-sm outline-none" />
         </div>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-graphite-100 bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-graphite-100 bg-surface">
         <table className="w-full text-left text-sm">
           <thead className="bg-graphite-100/60 text-xs uppercase tracking-wide text-graphite-400">
             <tr>

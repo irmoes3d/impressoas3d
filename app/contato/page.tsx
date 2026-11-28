@@ -16,7 +16,7 @@ export default function ContatoPage() {
       </p>
 
       <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
-        <div className="rounded-3xl border border-graphite-100 bg-white p-6 sm:p-8">
+        <div className="rounded-3xl border border-graphite-100 bg-surface p-6 sm:p-8">
           <ContactForm />
         </div>
 

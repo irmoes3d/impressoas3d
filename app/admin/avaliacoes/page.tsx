@@ -31,7 +31,7 @@ export default function AdminAvaliacoesPage() {
       <div className="space-y-3">
         {reviews.map((r) => {
           return (
-            <div key={r.id} className={`flex items-start justify-between rounded-2xl border p-5 ${r.approved ? "border-graphite-100 bg-white" : "border-danger/30 bg-danger/5"}`}>
+            <div key={r.id} className={`flex items-start justify-between rounded-2xl border p-5 ${r.approved ? "border-graphite-100 bg-surface" : "border-danger/30 bg-danger/5"}`}>
               <div>
                 <div className="flex items-center gap-2">
                   <p className="text-sm font-semibold text-ink">{r.customerName}</p>

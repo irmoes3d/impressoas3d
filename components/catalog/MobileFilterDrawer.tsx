@@ -18,8 +18,8 @@ export function MobileFilterDrawer({ children }: { children: React.ReactNode }) 
 
       {open && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-ink/40" onClick={() => setOpen(false)} />
-          <div className="absolute right-0 top-0 h-full w-[85%] max-w-sm overflow-y-auto bg-white p-5 shadow-2xl">
+          <div className="absolute inset-0 bg-black/75" onClick={() => setOpen(false)} />
+          <div className="absolute right-0 top-0 h-full w-[85%] max-w-sm overflow-y-auto bg-surface p-5 shadow-2xl">
             <div className="mb-4 flex items-center justify-between">
               <span className="font-display text-sm font-semibold">Filtros</span>
               <button onClick={() => setOpen(false)} className="rounded-full p-2 hover:bg-graphite-100" aria-label="Fechar filtros">
@@ -29,7 +29,7 @@ export function MobileFilterDrawer({ children }: { children: React.ReactNode }) 
             {children}
             <button
               onClick={() => setOpen(false)}
-              className="mt-6 w-full rounded-full bg-ink py-3 text-sm font-semibold text-white"
+              className="mt-6 w-full rounded-full bg-accent py-3 text-sm font-semibold font-bold text-on-accent"
             >
               Ver resultados
             </button>

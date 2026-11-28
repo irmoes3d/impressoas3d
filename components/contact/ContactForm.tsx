@@ -30,7 +30,7 @@ export function ContactForm() {
       </div>
       <input placeholder="Assunto" className="w-full rounded-xl border border-graphite-200 px-4 py-2.5 text-sm outline-none focus:border-accent" />
       <textarea required rows={5} placeholder="Sua mensagem" className="w-full resize-none rounded-xl border border-graphite-200 px-4 py-2.5 text-sm outline-none focus:border-accent" />
-      <button type="submit" className="rounded-full bg-ink px-8 py-3 text-sm font-semibold text-white hover:bg-accent">
+      <button type="submit" className="rounded-full bg-surface-2 border border-accent/35 px-8 py-3 text-sm font-semibold text-ink hover:border-accent hover:text-on-accent hover:bg-accent">
         Enviar mensagem
       </button>
     </form>

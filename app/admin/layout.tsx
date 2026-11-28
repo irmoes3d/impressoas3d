@@ -28,7 +28,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
         {open && (
           <div className="fixed inset-0 z-50 lg:hidden">
-            <div className="absolute inset-0 bg-ink/50" onClick={() => setOpen(false)} />
+            <div className="absolute inset-0 bg-black/75" onClick={() => setOpen(false)} />
             <div className="absolute left-0 top-0 h-full w-72">
               <AdminSidebar onNavigate={() => setOpen(false)} onExit={exitAdmin} />
             </div>
@@ -36,7 +36,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         )}
 
         <div className="min-w-0">
-          <div className="flex items-center gap-3 border-b border-graphite-200 bg-white px-4 py-3 lg:hidden">
+          <div className="flex items-center gap-3 border-b border-graphite-200 bg-surface px-4 py-3 lg:hidden">
             <button onClick={() => setOpen(true)} aria-label="Abrir menu" className="rounded-lg p-1.5 hover:bg-graphite-100">
               <Menu size={20} />
             </button>

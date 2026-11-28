@@ -19,10 +19,10 @@ export function OrderTimeline({ status }: { status: ProductionStatus }) {
             <span
               className={`z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 text-xs font-bold ${
                 done
-                  ? "border-accent bg-accent text-white"
+                  ? "border-accent bg-accent text-on-accent"
                   : current
-                    ? "border-accent bg-white text-accent"
-                    : "border-graphite-200 bg-white text-graphite-300"
+                    ? "border-accent bg-surface text-accent"
+                    : "border-graphite-200 bg-surface text-graphite-300"
               }`}
             >
               {done ? <Check size={13} /> : current ? <span className="h-2 w-2 rounded-full bg-accent" /> : ""}

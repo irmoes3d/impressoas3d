@@ -9,11 +9,11 @@ const ITEMS = [
 
 export function Highlights() {
   return (
-    <section className="border-b border-graphite-100 bg-graphite-100/50">
+    <section className="border-b border-graphite-100 bg-surface/60">
       <div className="container-page grid grid-cols-1 gap-6 py-10 sm:grid-cols-2 lg:grid-cols-4">
         {ITEMS.map(({ icon: Icon, title, text }) => (
           <div key={title} className="flex items-start gap-3.5">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-accent shadow-sm">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/25 bg-accent-100 text-accent">
               <Icon size={20} strokeWidth={1.8} />
             </span>
             <div>

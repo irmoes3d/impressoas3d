@@ -43,7 +43,7 @@ export default function AdminConfiguracoesPage() {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <form onSubmit={save} className="space-y-4 rounded-2xl border border-graphite-100 bg-white p-6">
+        <form onSubmit={save} className="space-y-4 rounded-2xl border border-graphite-100 bg-surface p-6">
           <h2 className="font-display text-lg font-semibold text-ink">Dados da loja e contato</h2>
           <F label="Nome da loja"><input value={form.storeName} onChange={(e) => set("storeName", e.target.value)} className="input" /></F>
           <F label="E-mail de contato"><input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} className="input" /></F>
@@ -52,7 +52,7 @@ export default function AdminConfiguracoesPage() {
           <F label="Endereço / região de atendimento"><input value={form.address} onChange={(e) => set("address", e.target.value)} className="input" /></F>
           <F label="Horário de atendimento"><input value={form.businessHours} onChange={(e) => set("businessHours", e.target.value)} className="input" /></F>
           <F label="CNPJ (opcional)"><input value={form.cnpj} onChange={(e) => set("cnpj", e.target.value)} className="input" placeholder="00.000.000/0001-00" /></F>
-          <button type="submit" className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white hover:bg-accent-600">Salvar</button>
+          <button type="submit" className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent hover:bg-accent-600">Salvar</button>
           {saved && (
             <p className="flex items-center gap-1.5 text-sm text-ok">
               <CheckCircle2 size={15} /> Configurações salvas. O site já reflete os novos dados.
@@ -65,7 +65,7 @@ export default function AdminConfiguracoesPage() {
         </form>
 
         <div className="space-y-6">
-          <div className="space-y-4 rounded-2xl border border-graphite-100 bg-white p-6">
+          <div className="space-y-4 rounded-2xl border border-graphite-100 bg-surface p-6">
             <h2 className="font-display text-lg font-semibold text-ink">Integrações</h2>
             <p className="text-xs text-graphite-400">
               Status das integrações configuradas via variáveis de ambiente (.env.local). Nunca cole

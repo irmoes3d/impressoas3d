@@ -18,8 +18,8 @@ export function ProductCard({ product }: { product: Product }) {
   const fav = isFavorite(product.id);
 
   return (
-    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-graphite-100 bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-graphite-200/40">
-      <Link href={`/produtos/${product.slug}`} className="relative block aspect-square overflow-hidden bg-graphite-100">
+    <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-graphite-100 bg-surface transition hover:-translate-y-1 hover:border-accent/40 hover:shadow-xl hover:shadow-black/50">
+      <Link href={`/produtos/${product.slug}`} className="relative block aspect-square overflow-hidden bg-graphite-900">
         <ProductPlaceholder
           seed={product.images[0]?.seed ?? product.slug}
           alt={product.name}
@@ -34,7 +34,7 @@ export function ProductCard({ product }: { product: Product }) {
             toggle(product.id);
           }}
           aria-label={fav ? "Remover dos favoritos" : "Adicionar aos favoritos"}
-          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-ink shadow-sm backdrop-blur transition hover:scale-105"
+          className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full border border-graphite-200 bg-surface/90 text-ink shadow-sm backdrop-blur transition hover:scale-105 hover:border-accent"
         >
           <Heart size={16} className={fav ? "fill-danger text-danger" : ""} />
         </button>
@@ -44,7 +44,7 @@ export function ProductCard({ product }: { product: Product }) {
         <span className="text-[11px] font-medium uppercase tracking-wide text-graphite-400">
           {category?.name}
         </span>
-        <Link href={`/produtos/${product.slug}`} className="line-clamp-2 font-display text-sm font-semibold text-ink hover:text-accent">
+        <Link href={`/produtos/${product.slug}`} className="line-clamp-2 font-display text-sm font-semibold text-ink transition hover:text-accent">
           {product.name}
         </Link>
         <div className="flex items-center gap-1.5">
@@ -75,7 +75,7 @@ export function ProductCard({ product }: { product: Product }) {
               customization: {},
             })
           }
-          className="mt-3 inline-flex items-center justify-center gap-2 rounded-full bg-ink py-2.5 text-sm font-semibold text-white transition hover:bg-accent"
+          className="mt-3 inline-flex items-center justify-center gap-2 rounded-full border border-accent/35 bg-surface-2 py-2.5 text-sm font-semibold text-ink transition hover:border-accent hover:bg-accent hover:font-bold hover:text-on-accent"
         >
           <ShoppingCart size={15} /> Comprar
         </button>

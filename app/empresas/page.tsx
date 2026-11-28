@@ -25,13 +25,13 @@ const OFFERS = [
 export default function EmpresasPage() {
   return (
     <div>
-      <section className="bg-graphite-900 text-white">
+      <section className="border-b border-graphite-100 bg-graphite-900 text-ink">
         <div className="container-page py-16 text-center">
-          <span className="text-xs font-semibold uppercase tracking-wide text-sun">Para empresas</span>
+          <span className="text-xs font-semibold uppercase tracking-wide text-accent">Para empresas</span>
           <h1 className="mx-auto mt-2 max-w-2xl font-display text-3xl font-bold sm:text-4xl">
             Impressão 3D para empresas
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-white/70">
+          <p className="mx-auto mt-4 max-w-xl text-graphite-600">
             Da identidade visual da sua marca a peças técnicas para o seu processo — produzimos em
             quantidade, com prazo e qualidade combinados com o seu negócio.
           </p>
@@ -40,11 +40,11 @@ export default function EmpresasPage() {
               href={buildWhatsappLink(WHATSAPP_MESSAGES.business)}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-white hover:bg-accent-600"
+              className="neon-glow inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-on-accent hover:bg-accent-600"
             >
               <MessageCircle size={16} /> Solicitar orçamento empresarial
             </a>
-            <Link href="/personalizados" className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold text-white hover:bg-white/10">
+            <Link href="/personalizados" className="inline-flex items-center gap-2 rounded-full border border-graphite-200 bg-surface px-6 py-3.5 text-sm font-semibold text-ink hover:border-accent hover:text-accent">
               Enviar projeto pelo formulário
             </Link>
           </div>
@@ -78,7 +78,7 @@ export default function EmpresasPage() {
 
 function Step({ n, title, text }: { n: string; title: string; text: string }) {
   return (
-    <div className="rounded-2xl bg-white p-6">
+    <div className="rounded-2xl bg-surface p-6">
       <span className="font-display text-3xl font-bold text-graphite-200">{n}</span>
       <h3 className="mt-2 font-display text-sm font-semibold text-ink">{title}</h3>
       <p className="mt-1.5 text-sm text-graphite-500">{text}</p>

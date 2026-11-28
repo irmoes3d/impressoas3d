@@ -19,12 +19,12 @@ export default function ComoFuncionaPage() {
       <HowItWorks compact />
 
       <section className="container-page grid gap-4 pb-16 sm:grid-cols-2">
-        <div className="rounded-2xl border border-graphite-100 bg-white p-6">
+        <div className="rounded-2xl border border-graphite-100 bg-surface p-6">
           <h2 className="font-display text-lg font-semibold text-ink">Já sei o que quero</h2>
           <p className="mt-2 text-sm text-graphite-500">Explore o catálogo, escolha cor, tamanho e personalize sua compra.</p>
           <Link href="/produtos" className="mt-4 inline-block text-sm font-semibold text-accent">Ver produtos →</Link>
         </div>
-        <div className="rounded-2xl border border-graphite-100 bg-white p-6">
+        <div className="rounded-2xl border border-graphite-100 bg-surface p-6">
           <h2 className="font-display text-lg font-semibold text-ink">Tenho uma ideia própria</h2>
           <p className="mt-2 text-sm text-graphite-500">Envie sua ideia, arquivo 3D ou referência e receba um orçamento sob medida.</p>
           <Link href="/personalizados" className="mt-4 inline-block text-sm font-semibold text-accent">Criar meu projeto →</Link>

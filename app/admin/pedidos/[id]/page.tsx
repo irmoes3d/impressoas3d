@@ -57,7 +57,7 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ id:
 
       <div className="grid gap-6 lg:grid-cols-[1fr_320px]">
         <div className="space-y-6">
-          <section className="rounded-2xl border border-graphite-100 bg-white p-5">
+          <section className="rounded-2xl border border-graphite-100 bg-surface p-5">
             <h2 className="mb-4 font-display text-sm font-semibold text-ink">Itens</h2>
             <div className="space-y-2 text-sm">
               {order.items.map((i) => (
@@ -70,14 +70,14 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ id:
           </section>
           <DesignApprovalPanel orderId={order.id} staff />
 
-          <section className="rounded-2xl border border-graphite-100 bg-white p-5">
+          <section className="rounded-2xl border border-graphite-100 bg-surface p-5">
             <h2 className="mb-4 font-display text-sm font-semibold text-ink">Linha do tempo de produção</h2>
             <OrderTimeline status={order.status} />
           </section>
         </div>
 
         <div className="space-y-5">
-          <section className="rounded-2xl border border-graphite-100 bg-white p-5">
+          <section className="rounded-2xl border border-graphite-100 bg-surface p-5">
             <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-graphite-400">Status da produção</label>
             <select
               value={order.status}
@@ -117,7 +117,7 @@ export default function AdminOrderDetailPage({ params }: { params: Promise<{ id:
             />
           </section>
 
-          <section className="rounded-2xl border border-graphite-100 bg-white p-5 text-sm">
+          <section className="rounded-2xl border border-graphite-100 bg-surface p-5 text-sm">
             <h2 className="mb-3 font-display text-sm font-semibold text-ink">Entrega</h2>
             <p className="text-graphite-600">
               {order.address.street}, {order.address.number} — {order.address.district}, {order.address.city}/{order.address.state}

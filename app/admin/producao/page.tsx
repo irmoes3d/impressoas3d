@@ -50,7 +50,7 @@ export default function ProducaoKanbanPage() {
             >
               <div className="mb-3 flex items-center justify-between px-1">
                 <h2 className="text-sm font-semibold text-ink">{KANBAN_STAGE_LABEL[stage]}</h2>
-                <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-graphite-400">{stageOrders.length}</span>
+                <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-semibold text-graphite-400">{stageOrders.length}</span>
               </div>
 
               <div className="space-y-2.5">
@@ -62,7 +62,7 @@ export default function ProducaoKanbanPage() {
                       draggable
                       onDragStart={() => setDragId(order.id)}
                       onDragEnd={() => setDragId(null)}
-                      className="cursor-grab rounded-xl border border-graphite-100 bg-white p-3.5 shadow-sm active:cursor-grabbing"
+                      className="cursor-grab rounded-xl border border-graphite-100 bg-surface p-3.5 shadow-sm active:cursor-grabbing"
                     >
                       <div className="mb-1.5 flex items-center justify-between">
                         <span className="text-xs font-bold text-accent">{order.code}</span>

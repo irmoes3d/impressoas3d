@@ -41,7 +41,7 @@ export default function DadosPessoaisPage() {
         <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-graphite-400">Telefone / WhatsApp</label>
         <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="(11) 99999-9999" className="w-full rounded-xl border border-graphite-200 px-4 py-2.5 text-sm outline-none focus:border-accent" />
       </div>
-      <button type="submit" disabled={saving} className="rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-white hover:bg-accent disabled:opacity-60">
+      <button type="submit" disabled={saving} className="rounded-full bg-surface-2 border border-accent/35 px-6 py-2.5 text-sm font-semibold text-ink hover:border-accent hover:text-on-accent hover:bg-accent disabled:opacity-60">
         {saving ? "Salvando..." : "Salvar alterações"}
       </button>
       {saved && <p className="flex items-center gap-1.5 text-sm text-ok"><CheckCircle2 size={15} /> Dados atualizados.</p>}

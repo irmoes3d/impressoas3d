@@ -10,7 +10,7 @@ const STEPS = [
 
 export function HowItWorks({ compact = false }: { compact?: boolean }) {
   return (
-    <section className={compact ? "" : "bg-graphite-100/50"}>
+    <section className={compact ? "" : "border-t border-graphite-100 bg-graphite-900/60"}>
       <div className="container-page py-14 lg:py-20">
         {!compact && (
           <div className="mb-10 text-center">
@@ -20,11 +20,11 @@ export function HowItWorks({ compact = false }: { compact?: boolean }) {
         )}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {STEPS.map((step, i) => (
-            <div key={step.title} className="relative rounded-2xl border border-graphite-100 bg-white p-6">
-              <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-white">
+            <div key={step.title} className="relative rounded-2xl border border-graphite-100 bg-surface p-6 transition hover:border-accent/35">
+              <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-accent-100 text-accent">
                 <step.icon size={19} strokeWidth={1.8} />
               </span>
-              <span className="absolute right-5 top-5 font-display text-2xl font-bold text-graphite-100">
+              <span className="absolute right-5 top-5 font-display text-2xl font-bold text-graphite-200">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="font-display text-sm font-semibold text-ink">{step.title}</h3>

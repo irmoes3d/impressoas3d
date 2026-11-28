@@ -37,7 +37,7 @@ export default function ProjetosPersonalizadosPage() {
       ) : (
         <div className="grid gap-4 sm:grid-cols-2">
           {incoming.map((q) => (
-            <div key={q.id} className="rounded-2xl border border-graphite-100 bg-white p-5">
+            <div key={q.id} className="rounded-2xl border border-graphite-100 bg-surface p-5">
               <p className="font-display text-sm font-semibold text-ink">{q.name}</p>
               <p className="mt-1 text-xs font-semibold text-accent">{QUOTE_SERVICE_LABEL[q.serviceType]}</p>
               <p className="text-xs text-graphite-400">{q.whatsapp} · {formatDate(q.createdAt.slice(0, 10))}</p>
@@ -45,7 +45,7 @@ export default function ProjetosPersonalizadosPage() {
               {q.files.length > 0 && (
                 <p className="mt-2 flex items-center gap-1 text-xs text-graphite-400"><Paperclip size={12} /> {q.files.map((f) => f.name).join(", ")}</p>
               )}
-              <button onClick={() => moveToAnalysis(q.id)} className="mt-3 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white hover:bg-accent">
+              <button onClick={() => moveToAnalysis(q.id)} className="mt-3 rounded-full bg-surface-2 border border-accent/35 px-4 py-2 text-xs font-semibold text-ink hover:border-accent hover:text-on-accent hover:bg-accent">
                 Mover para análise
               </button>
             </div>

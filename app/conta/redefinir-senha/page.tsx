@@ -49,7 +49,7 @@ export default function RedefinirSenhaPage() {
 
   return (
     <div className="container-page flex min-h-[60vh] items-center justify-center py-14">
-      <section className="w-full max-w-md rounded-2xl border border-graphite-100 bg-white p-6 shadow-sm">
+      <section className="w-full max-w-md rounded-2xl border border-graphite-100 bg-surface p-6 shadow-sm">
         <KeyRound className="mb-4 text-accent" size={28} />
         <h1 className="font-display text-2xl font-bold text-ink">Criar nova senha</h1>
         <p className="mt-2 text-sm text-graphite-500">Escolha uma senha exclusiva para proteger pedidos, clientes e pagamentos.</p>
@@ -60,7 +60,7 @@ export default function RedefinirSenhaPage() {
             <input required type="password" minLength={12} autoComplete="new-password" placeholder="Nova senha" value={password} onChange={(event) => setPassword(event.target.value)} className="w-full rounded-xl border border-graphite-200 px-4 py-2.5 text-sm outline-none focus:border-accent" />
             <input required type="password" minLength={12} autoComplete="new-password" placeholder="Confirmar nova senha" value={confirmation} onChange={(event) => setConfirmation(event.target.value)} className="w-full rounded-xl border border-graphite-200 px-4 py-2.5 text-sm outline-none focus:border-accent" />
             {error && <p className="text-sm text-danger">{error}</p>}
-            <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-semibold text-white hover:bg-accent disabled:opacity-60">
+            <button type="submit" disabled={loading} className="flex w-full items-center justify-center gap-2 rounded-full bg-surface-2 border border-accent/35 py-3 text-sm font-semibold text-ink hover:border-accent hover:text-on-accent hover:bg-accent disabled:opacity-60">
               {loading && <Loader2 size={16} className="animate-spin" />} Salvar nova senha
             </button>
           </form>

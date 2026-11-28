@@ -40,14 +40,14 @@ export default function AdminCategoriasPage() {
           <h1 className="font-display text-2xl font-bold text-ink">Categorias</h1>
           <p className="text-sm text-graphite-400">{categories.length} categorias</p>
         </div>
-        <button onClick={() => setEditing(emptyCategory())} className="flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-600">
+        <button onClick={() => setEditing(emptyCategory())} className="flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-600">
           <Plus size={15} /> Nova categoria
         </button>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {categories.map((c) => (
-          <div key={c.id} className="rounded-2xl border border-graphite-100 bg-white p-5">
+          <div key={c.id} className="rounded-2xl border border-graphite-100 bg-surface p-5">
             <div className="mb-2 flex items-center justify-between">
               <h3 className="font-display text-sm font-semibold text-ink">{c.name}</h3>
               <div className="flex gap-1">
@@ -67,7 +67,7 @@ export default function AdminCategoriasPage() {
             <input required placeholder="Nome" value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} className="w-full rounded-xl border border-graphite-200 px-3 py-2 text-sm outline-none focus:border-accent" />
             <input placeholder="URL amigável (slug)" value={editing.slug} onChange={(e) => setEditing({ ...editing, slug: e.target.value })} className="w-full rounded-xl border border-graphite-200 px-3 py-2 text-sm outline-none focus:border-accent" />
             <textarea placeholder="Descrição" rows={3} value={editing.description} onChange={(e) => setEditing({ ...editing, description: e.target.value })} className="w-full resize-none rounded-xl border border-graphite-200 px-3 py-2 text-sm outline-none focus:border-accent" />
-            <button type="submit" className="w-full rounded-full bg-accent py-2.5 text-sm font-semibold text-white">Salvar</button>
+            <button type="submit" className="w-full rounded-full bg-accent py-2.5 text-sm font-semibold text-on-accent">Salvar</button>
           </form>
         </Modal>
       )}

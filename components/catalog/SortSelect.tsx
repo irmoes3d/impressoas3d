@@ -23,7 +23,7 @@ export function SortSelect() {
         params.set("ordenar", e.target.value);
         router.push(`${pathname}?${params.toString()}`, { scroll: false });
       }}
-      className="rounded-full border border-graphite-200 bg-white px-4 py-2 text-sm font-medium text-graphite-700 outline-none focus:border-accent"
+      className="rounded-full border border-graphite-200 bg-surface px-4 py-2 text-sm font-medium text-graphite-700 outline-none focus:border-accent"
     >
       {OPTIONS.map((o) => (
         <option key={o.value} value={o.value}>

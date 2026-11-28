@@ -47,7 +47,7 @@ export function ProductForm({ initial, onSave, saving = false }: { initial: Prod
   }
 
   function addColor() {
-    const color: ColorOption = { id: crypto.randomUUID(), name: "Nova cor", hex: "#2f5bff" };
+    const color: ColorOption = { id: crypto.randomUUID(), name: "Nova cor", hex: "#45dc13" };
     set("variants", { ...product.variants, colors: [...(product.variants.colors ?? []), color] });
   }
 
@@ -158,7 +158,7 @@ export function ProductForm({ initial, onSave, saving = false }: { initial: Prod
         </div>
       </div>
 
-      <button type="submit" disabled={saving} className="flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3 text-sm font-semibold text-white hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-60">
+      <button type="submit" disabled={saving} className="neon-glow flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3 text-sm font-bold text-on-accent hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-60">
         {saving && <Loader2 size={16} className="animate-spin" />} {saving ? "Salvando..." : "Salvar produto"}
       </button>
 
@@ -167,6 +167,8 @@ export function ProductForm({ initial, onSave, saving = false }: { initial: Prod
           width: 100%;
           border-radius: 0.75rem;
           border: 1px solid var(--graphite-200);
+          background: var(--paper);
+          color: var(--ink);
           padding: 0.5rem 0.75rem;
           font-size: 0.875rem;
           outline: none;

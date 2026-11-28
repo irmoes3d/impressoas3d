@@ -20,7 +20,7 @@ export function AdminGate({ children }: { children: React.ReactNode }) {
   const [busy, setBusy] = useState(false);
 
   if (loading) {
-    return <div className="flex min-h-screen items-center justify-center"><Loader2 className="animate-spin text-graphite-300" /></div>;
+    return <div className="flex min-h-screen items-center justify-center bg-paper"><Loader2 className="animate-spin text-accent" /></div>;
   }
 
   if (isStaff) return <>{children}</>;
@@ -36,16 +36,16 @@ export function AdminGate({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-graphite-900 px-4 py-10">
-      <div className="w-full max-w-sm rounded-3xl bg-white p-8 shadow-2xl">
-        <Logo href={null} className="mx-auto mb-6 flex justify-center" size={128} />
+    <div className="flex min-h-screen items-center justify-center bg-paper px-4 py-10">
+      <div className="w-full max-w-sm rounded-3xl border border-graphite-100 bg-surface p-8 shadow-2xl">
+        <Logo variant="full" href={null} className="mx-auto mb-5 flex justify-center" size={180} />
         <p className="mb-6 text-center text-xs font-semibold uppercase tracking-wide text-graphite-400">Painel administrativo</p>
         {user && !isStaff && <p className="mb-4 rounded-xl bg-sun-100 px-3 py-2 text-xs text-sun">A conta {user.email} não possui permissão administrativa.</p>}
         <form onSubmit={handleSubmit} className="space-y-3">
-          <input required type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-xl border border-graphite-200 px-4 py-2.5 text-sm outline-none focus:border-accent" />
-          <input required type="password" placeholder="Senha" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl border border-graphite-200 px-4 py-2.5 text-sm outline-none focus:border-accent" />
+          <input required type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-xl border border-graphite-200 bg-paper px-4 py-2.5 text-sm text-ink outline-none focus:border-accent" />
+          <input required type="password" placeholder="Senha" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl border border-graphite-200 bg-paper px-4 py-2.5 text-sm text-ink outline-none focus:border-accent" />
           {error && <p className="text-xs text-danger">{error}</p>}
-          <button type="submit" disabled={busy} className="flex w-full items-center justify-center gap-2 rounded-full bg-ink py-3 text-sm font-semibold text-white hover:bg-accent disabled:opacity-60">
+          <button type="submit" disabled={busy} className="neon-glow flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3 text-sm font-bold text-on-accent transition hover:bg-accent-600 disabled:opacity-60">
             {busy ? <Loader2 size={16} className="animate-spin" /> : <LogIn size={16} />} Entrar no painel
           </button>
         </form>

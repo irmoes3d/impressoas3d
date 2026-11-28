@@ -75,11 +75,11 @@ export default function AdminProdutosPage() {
           <p className="text-sm text-graphite-400">{products.length} produtos cadastrados</p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2 rounded-xl border border-graphite-200 bg-white px-3 py-2">
+          <div className="flex items-center gap-2 rounded-xl border border-graphite-200 bg-surface px-3 py-2">
             <Search size={15} className="text-graphite-400" />
             <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar produto ou SKU" className="w-48 text-sm outline-none" />
           </div>
-          <button onClick={() => setCreating(true)} className="flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-white hover:bg-accent-600">
+          <button onClick={() => setCreating(true)} className="flex items-center gap-1.5 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-on-accent hover:bg-accent-600">
             <Plus size={15} /> Novo produto
           </button>
         </div>
@@ -91,7 +91,7 @@ export default function AdminProdutosPage() {
         </div>
       )}
 
-      <div className="overflow-x-auto rounded-2xl border border-graphite-100 bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-graphite-100 bg-surface">
         <table className="w-full text-left text-sm">
           <thead className="bg-graphite-100/60 text-xs uppercase tracking-wide text-graphite-400">
             <tr>

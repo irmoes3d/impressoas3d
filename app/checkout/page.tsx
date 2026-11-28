@@ -225,7 +225,7 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={!canSubmit || submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3.5 text-sm font-semibold text-white transition hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3.5 text-sm font-semibold text-on-accent transition hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting ? <Loader2 size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
             {submitting ? "Processando..." : "Finalizar compra"}

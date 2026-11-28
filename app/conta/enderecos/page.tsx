@@ -30,7 +30,7 @@ export default function EnderecosPage() {
     <div>
       <div className="mb-5 flex items-center justify-between">
         <h2 className="font-display text-lg font-semibold text-ink">Endereços</h2>
-        <button onClick={() => setOpen((v) => !v)} className="flex items-center gap-1.5 rounded-full bg-ink px-4 py-2 text-sm font-semibold text-white">
+        <button onClick={() => setOpen((v) => !v)} className="flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-semibold font-bold text-on-accent">
           <Plus size={15} /> Novo endereço
         </button>
       </div>
@@ -44,7 +44,7 @@ export default function EnderecosPage() {
           <input required placeholder="Bairro" value={form.district} onChange={(e) => setForm((f) => ({ ...f, district: e.target.value }))} className="rounded-xl border border-graphite-200 px-3 py-2 text-sm outline-none focus:border-accent" />
           <input required placeholder="Cidade" value={form.city} onChange={(e) => setForm((f) => ({ ...f, city: e.target.value }))} className="rounded-xl border border-graphite-200 px-3 py-2 text-sm outline-none focus:border-accent" />
           <input required placeholder="UF" value={form.state} onChange={(e) => setForm((f) => ({ ...f, state: e.target.value }))} className="rounded-xl border border-graphite-200 px-3 py-2 text-sm outline-none focus:border-accent" />
-          <button type="submit" className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-white sm:col-span-2">Salvar endereço</button>
+          <button type="submit" className="rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-on-accent sm:col-span-2">Salvar endereço</button>
         </form>
       )}
 
