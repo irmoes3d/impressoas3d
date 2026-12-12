@@ -112,6 +112,7 @@ export function AdminTeamManager() {
         )}
         {staff.map((s) => {
           const isSelf = s.id === user?.id;
+          const isMaster = (s.email ?? "").toLowerCase() === "thiago.joya@gmail.com";
           const isPending = pendingId === s.id;
           return (
             <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-graphite-100/60 px-4 py-2.5 text-sm">
@@ -121,9 +122,9 @@ export function AdminTeamManager() {
               </div>
               <div className="flex shrink-0 items-center gap-2">
                 <span className="flex items-center gap-1 text-xs font-semibold text-accent">
-                  <ShieldCheck size={13} /> {s.role === "admin" ? "Admin" : "Funcionário"}
+                  <ShieldCheck size={13} /> {isMaster ? "Admin Master" : s.role === "admin" ? "Admin" : "Funcionário"}
                 </span>
-                {!isSelf && (
+                {!isSelf && !isMaster && (
                   <>
                     {s.role === "funcionario" ? (
                       <button

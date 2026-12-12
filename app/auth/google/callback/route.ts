@@ -1,8 +1,10 @@
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 const OAUTH_COOKIE = "google_oauth_tx";
+const MASTER_ADMIN_EMAILS = new Set(["thiago.joya@gmail.com"]);
 
 export async function GET(request: Request) {
   const { searchParams, origin } = new URL(request.url);
@@ -81,7 +83,24 @@ export async function GET(request: Request) {
     .eq("id", data.user.id)
     .maybeSingle();
 
-  if (googleName && (!profile?.name || !profile.name.trim())) {
+  const isMaster = Boolean(data.user.email && MASTER_ADMIN_EMAILS.has(data.user.email.toLowerCase()));
+  let resolvedRole = profile?.role;
+
+  if (isMaster && resolvedRole !== "admin") {
+    const admin = createSupabaseAdminClient();
+    await admin
+      .from("profiles")
+      .upsert(
+        {
+          id: data.user.id,
+          email: data.user.email,
+          name: profile?.name || googleName || "Thiago Joya",
+          role: "admin",
+        },
+        { onConflict: "id" }
+      );
+    resolvedRole = "admin";
+  } else if (googleName && (!profile?.name || !profile.name.trim())) {
     await supabase
       .from("profiles")
       .update({ name: googleName })
@@ -91,7 +110,7 @@ export async function GET(request: Request) {
   const rawNext = tx.next ?? "/conta";
   const safeNext = rawNext.startsWith("/") && !rawNext.startsWith("//") ? rawNext : "/conta";
   const destination =
-    safeNext === "/conta" && (profile?.role === "admin" || profile?.role === "funcionario")
+    safeNext === "/conta" && (resolvedRole === "admin" || resolvedRole === "funcionario")
       ? "/admin"
       : safeNext;
 

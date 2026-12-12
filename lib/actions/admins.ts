@@ -69,6 +69,8 @@ export interface UpdateRoleState {
   error?: string;
 }
 
+const MASTER_ADMIN_EMAILS = new Set(["thiago.joya@gmail.com"]);
+
 export async function updateStaffRole(
   targetId: string,
   role: "admin" | "funcionario" | "cliente"
@@ -94,6 +96,16 @@ export async function updateStaffRole(
   }
 
   const admin = createSupabaseAdminClient();
+  const { data: targetProfile } = await admin
+    .from("profiles")
+    .select("email")
+    .eq("id", targetId)
+    .maybeSingle();
+
+  if (targetProfile?.email && MASTER_ADMIN_EMAILS.has(targetProfile.email.toLowerCase()) && role !== "admin") {
+    return { ok: false, error: "Não é permitido alterar ou remover o acesso do administrador master." };
+  }
+
   const { error } = await admin.from("profiles").update({ role }).eq("id", targetId);
   if (error) return { ok: false, error: error.message };
   return { ok: true };
