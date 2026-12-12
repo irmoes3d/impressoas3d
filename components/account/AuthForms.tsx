@@ -27,10 +27,13 @@ export function AuthForms() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const erroParam = searchParams.get("erro");
   const [error, setError] = useState<string | null>(
-    searchParams.get("erro") === "google"
-      ? "Não foi possível concluir o login com o Google. Tente novamente."
-      : null
+    erroParam === "google_config"
+      ? "O login com Google ainda está sendo finalizado nas configurações do servidor."
+      : erroParam === "google"
+        ? "Não foi possível concluir o login com o Google. Tente novamente."
+        : null
   );
   const [info, setInfo] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);

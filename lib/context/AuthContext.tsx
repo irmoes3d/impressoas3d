@@ -73,18 +73,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         return { error: null, role: signedProfile?.role as Profile["role"] | undefined };
       },
       signInWithGoogle: async (next = "/conta") => {
-        const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
-        const { error } = await supabase.auth.signInWithOAuth({
-          provider: "google",
-          options: {
-            redirectTo,
-            queryParams: {
-              access_type: "offline",
-              prompt: "select_account",
-            },
-          },
-        });
-        return { error: error ? traduzErro(error.message) : null };
+        window.location.assign(`/auth/google?next=${encodeURIComponent(next)}`);
+        return { error: null };
       },
       signUp: async (name, email, password) => {
         const { error } = await supabase.auth.signUp({
