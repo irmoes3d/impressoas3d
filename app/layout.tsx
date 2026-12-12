@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Sora } from "next/font/google";
 import { connection } from "next/server";
 import "./globals.css";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
-import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { StoreChrome } from "@/components/layout/StoreChrome";
 import { AppProviders } from "@/lib/context/AppProviders";
 
 const inter = Inter({ variable: "--font-sans", subsets: ["latin"] });
@@ -39,10 +37,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="pt-BR" className={`${inter.variable} ${sora.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <AppProviders>
-          <Header />
-          <main className="flex-1">{children}</main>
-          <Footer />
-          <WhatsAppButton />
+          <StoreChrome>{children}</StoreChrome>
         </AppProviders>
       </body>
     </html>

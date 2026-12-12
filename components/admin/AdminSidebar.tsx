@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BarChart3, Boxes, FileText, Kanban, LayoutDashboard, LogOut, Package, Settings,
+  BarChart3, Boxes, ExternalLink, FileText, Kanban, LayoutDashboard, LogOut, Package, Settings,
   ShoppingBag, Sparkles, Star, Tags, Ticket, Truck, UserCog, Users, Wallet, X,
 } from "lucide-react";
 import { Logo } from "@/components/brand/Logo";
@@ -55,8 +55,11 @@ export function AdminSidebar({ onNavigate, onExit }: { onNavigate?: () => void; 
           );
         })}
       </nav>
-      <div className="border-t border-graphite-100 p-3">
-        <button onClick={onExit} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-graphite-600 hover:bg-surface hover:text-ink">
+      <div className="space-y-1 border-t border-graphite-100 p-3">
+        <Link href="/" onClick={onNavigate} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-graphite-600 hover:bg-surface hover:text-accent">
+          <ExternalLink size={16} /> Ver loja
+        </Link>
+        <button onClick={onExit} className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-medium text-graphite-600 hover:bg-surface hover:text-danger">
           <LogOut size={16} /> Sair do painel
         </button>
       </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DollarSign, Plus, TrendingDown, TrendingUp, Wallet } from "lucide-react";
+import Link from "next/link";
+import { ChevronRight, DollarSign, Plus, TrendingDown, TrendingUp, Wallet } from "lucide-react";
 import { useAllOrders } from "@/lib/admin/useAllOrders";
 import { KpiCard } from "@/components/admin/KpiCard";
 import { formatBRL, formatDate } from "@/lib/format";
@@ -61,7 +62,26 @@ export default function AdminFinanceiroPage() {
       <form onSubmit={addExpense} className="rounded-2xl border border-graphite-100 bg-surface p-5"><h2 className="mb-4 font-display text-sm font-semibold text-ink">Registrar despesa</h2><div className="flex gap-2"><input required value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Descrição" className="min-w-0 flex-1 rounded-xl border border-graphite-200 px-3 py-2 text-sm outline-none focus:border-accent" /><input required type="number" step="0.01" min="0.01" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="R$" className="w-28 rounded-xl border border-graphite-200 px-3 py-2 text-sm outline-none focus:border-accent" /><button className="rounded-xl bg-accent px-3 text-on-accent"><Plus size={16} /></button></div><div className="mt-4 space-y-2">{expenses.slice(0, 4).map((item) => <div key={item.id} className="flex justify-between text-xs"><span className="text-graphite-500">{item.description}</span><strong>{formatBRL(item.amount)}</strong></div>)}</div></form>
       <div className="rounded-2xl border border-graphite-100 bg-surface p-5"><h2 className="mb-4 font-display text-sm font-semibold text-ink">Perdas registradas</h2><div className="space-y-2">{losses.slice(0, 5).map((item) => <div key={item.id} className="flex justify-between text-xs"><span className="text-graphite-500">{item.description} · {item.quantity_pieces} peça(s)</span><strong className="text-danger">{formatBRL(item.cost)}</strong></div>)}{losses.length === 0 && <p className="text-xs text-graphite-400">Nenhuma perda registrada.</p>}</div></div>
     </div>
-    <div className="mb-4 flex gap-2">{([['todos','Todos'],['ok','Pagamento OK'],['pendente','Pendente']] as const).map(([value,label]) => <button key={value} onClick={() => setFilter(value)} className={`rounded-full px-4 py-1.5 text-xs font-semibold ${filter === value ? "bg-accent font-bold text-on-accent" : "bg-graphite-100 text-graphite-500"}`}>{label}</button>)}</div>
-    <div className="overflow-x-auto rounded-2xl border border-graphite-100 bg-surface"><table className="w-full text-left text-sm"><thead className="bg-graphite-100/60 text-xs uppercase tracking-wide text-graphite-400"><tr><th className="px-4 py-3">Pedido</th><th className="px-4 py-3">Método</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Valor</th><th className="px-4 py-3">Data</th></tr></thead><tbody>{filtered.map((order) => <tr key={order.id} className="border-t border-graphite-100"><td className="px-4 py-3 font-medium">{order.code}</td><td className="px-4 py-3">{order.paymentMethod.replaceAll("_", " ")}</td><td className="px-4 py-3"><StatusPill label={order.paymentStatus} tone={paymentTone(order.paymentStatus)} /></td><td className="px-4 py-3 font-medium">{formatBRL(order.total)}</td><td className="px-4 py-3 text-graphite-400">{formatDate(order.createdAt.slice(0,10))}</td></tr>)}{filtered.length === 0 && <tr><td colSpan={5} className="py-8 text-center text-sm text-graphite-400">Nenhum pedido nesse filtro.</td></tr>}</tbody></table></div>
+    <div className="mb-4 flex flex-wrap gap-2">{([['todos','Todos'],['ok','Pagamento OK'],['pendente','Pendente']] as const).map(([value,label]) => <button key={value} onClick={() => setFilter(value)} className={`rounded-full px-4 py-1.5 text-xs font-semibold ${filter === value ? "bg-accent font-bold text-on-accent" : "bg-graphite-100 text-graphite-500"}`}>{label}</button>)}</div>
+    <div className="space-y-2 md:hidden">
+      {filtered.map((order) => (
+        <Link key={order.id} href={`/admin/pedidos/${order.id}`} className="flex items-center justify-between gap-3 rounded-2xl border border-graphite-100 bg-surface p-4 transition hover:border-accent/50">
+          <div className="min-w-0">
+            <p className="font-display text-sm font-bold text-accent">{order.code}</p>
+            <p className="truncate text-xs text-graphite-500">{order.customerName} · {order.paymentMethod.replaceAll("_", " ")}</p>
+            <p className="mt-0.5 text-[11px] text-graphite-400">{formatDate(order.createdAt.slice(0, 10))}</p>
+          </div>
+          <div className="flex shrink-0 items-center gap-2">
+            <div className="text-right">
+              <p className="text-sm font-bold text-ink">{formatBRL(order.total)}</p>
+              <StatusPill label={order.paymentStatus} tone={paymentTone(order.paymentStatus)} />
+            </div>
+            <ChevronRight size={15} className="text-graphite-400" />
+          </div>
+        </Link>
+      ))}
+      {filtered.length === 0 && <p className="rounded-2xl border border-graphite-100 bg-surface py-8 text-center text-sm text-graphite-400">Nenhum pedido nesse filtro.</p>}
+    </div>
+    <div className="hidden overflow-x-auto rounded-2xl border border-graphite-100 bg-surface md:block"><table className="w-full text-left text-sm"><thead className="bg-graphite-100/60 text-xs uppercase tracking-wide text-graphite-400"><tr><th className="px-4 py-3">Pedido</th><th className="px-4 py-3">Cliente</th><th className="px-4 py-3">Método</th><th className="px-4 py-3">Status</th><th className="px-4 py-3">Valor</th><th className="px-4 py-3">Data</th></tr></thead><tbody>{filtered.map((order) => <tr key={order.id} className="border-t border-graphite-100 hover:bg-surface-2/60"><td className="px-4 py-3 font-medium"><Link href={`/admin/pedidos/${order.id}`} className="font-bold text-accent hover:underline">{order.code}</Link></td><td className="px-4 py-3 text-ink">{order.customerName}</td><td className="px-4 py-3 capitalize">{order.paymentMethod.replaceAll("_", " ")}</td><td className="px-4 py-3"><StatusPill label={order.paymentStatus} tone={paymentTone(order.paymentStatus)} /></td><td className="px-4 py-3 font-medium">{formatBRL(order.total)}</td><td className="px-4 py-3 text-graphite-400">{formatDate(order.createdAt.slice(0,10))}</td></tr>)}{filtered.length === 0 && <tr><td colSpan={6} className="py-8 text-center text-sm text-graphite-400">Nenhum pedido nesse filtro.</td></tr>}</tbody></table></div>
   </div>;
 }

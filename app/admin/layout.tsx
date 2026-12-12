@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Menu } from "lucide-react";
 import { AdminGate } from "@/components/admin/AdminGate";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
+import { Logo } from "@/components/brand/Logo";
 import { useAuth } from "@/lib/context/AuthContext";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -19,7 +20,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   return (
     <AdminGate>
-      <div className="min-h-screen bg-graphite-100/40 lg:grid lg:grid-cols-[260px_1fr]">
+      <div className="min-h-dvh bg-paper lg:grid lg:grid-cols-[260px_1fr]">
         <aside className="hidden lg:block">
           <div className="sticky top-0 h-dvh">
             <AdminSidebar onExit={exitAdmin} />
@@ -36,13 +37,22 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         )}
 
         <div className="min-w-0">
-          <div className="flex items-center gap-3 border-b border-graphite-200 bg-surface px-4 py-3 lg:hidden">
-            <button onClick={() => setOpen(true)} aria-label="Abrir menu" className="rounded-lg p-1.5 hover:bg-graphite-100">
-              <Menu size={20} />
-            </button>
-            <span className="font-display text-sm font-semibold text-ink">Painel administrativo</span>
-          </div>
-          <main className="p-5 lg:p-8">{children}</main>
+          <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-graphite-100 bg-paper/95 px-4 py-3 backdrop-blur-md lg:hidden">
+            <div className="flex items-center gap-3">
+              <button
+                onClick={() => setOpen(true)}
+                aria-label="Abrir menu administrativo"
+                className="flex h-10 w-10 items-center justify-center rounded-xl border border-graphite-200 bg-surface text-ink hover:border-accent hover:text-accent"
+              >
+                <Menu size={20} />
+              </button>
+              <div className="flex items-center gap-2">
+                <Logo variant="mark" href="/admin" size={32} />
+                <span className="font-display text-sm font-bold text-ink">Painel Admin</span>
+              </div>
+            </div>
+          </header>
+          <main className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">{children}</main>
         </div>
       </div>
     </AdminGate>
