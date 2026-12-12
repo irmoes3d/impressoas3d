@@ -244,3 +244,23 @@ export async function createOrderCheckoutLink(orderId: string): Promise<{ checko
 
   return { checkoutUrl: pref.checkoutUrl };
 }
+
+export async function getOrderPaymentStatus(orderId: string): Promise<{
+  paymentStatus: Order["paymentStatus"];
+  status: Order["status"];
+  trackingCode?: string;
+} | null> {
+  if (!isUuid(orderId)) return null;
+  const admin = createSupabaseAdminClient();
+  const { data } = await admin
+    .from("orders")
+    .select("payment_status, status, tracking_code")
+    .eq("id", orderId)
+    .maybeSingle();
+  if (!data) return null;
+  return {
+    paymentStatus: data.payment_status as Order["paymentStatus"],
+    status: data.status as Order["status"],
+    trackingCode: data.tracking_code ?? undefined,
+  };
+}

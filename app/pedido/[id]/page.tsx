@@ -2,8 +2,9 @@
 
 import { use, useEffect, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, PackageSearch, Truck } from "lucide-react";
-import { getStoredOrder } from "@/lib/orders-store";
+import { CheckCircle2, PackageSearch, Truck, XCircle } from "lucide-react";
+import { getStoredOrder, updateStoredOrder } from "@/lib/orders-store";
+import { getOrderPaymentStatus } from "@/lib/actions/orders";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { mapOrderRow, type OrderRow } from "@/lib/orders/mapOrderRow";
 import type { Order } from "@/lib/types";
@@ -38,6 +39,38 @@ export default function OrderTrackingPage({ params }: { params: Promise<{ id: st
       active = false;
     };
   }, [id]);
+
+  // Atualiza automaticamente a cada 4s enquanto o pagamento estiver aguardando confirmação
+  useEffect(() => {
+    if (!order || order.paymentStatus !== "aguardando") return;
+    let cancelled = false;
+    const check = async () => {
+      const latest = await getOrderPaymentStatus(order.id);
+      if (cancelled || !latest) return;
+      if (latest.paymentStatus !== order.paymentStatus || latest.status !== order.status) {
+        setOrder((prev) =>
+          prev
+            ? {
+                ...prev,
+                paymentStatus: latest.paymentStatus,
+                status: latest.status,
+                trackingCode: latest.trackingCode ?? prev.trackingCode,
+              }
+            : prev
+        );
+        updateStoredOrder(order.id, {
+          paymentStatus: latest.paymentStatus,
+          status: latest.status,
+          trackingCode: latest.trackingCode,
+        });
+      }
+    };
+    const timer = setInterval(check, 4000);
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+    };
+  }, [order]);
 
   if (order === undefined) return null;
 
@@ -84,9 +117,26 @@ export default function OrderTrackingPage({ params }: { params: Promise<{ id: st
             />
           )}
           {order.paymentStatus === "aprovado" && (
-            <p className="flex items-center gap-2 rounded-xl bg-ok/10 px-4 py-3 text-sm font-medium text-ok">
-              <CheckCircle2 size={16} /> Pagamento aprovado
-            </p>
+            <div className="animate-fade-up flex items-start gap-3 rounded-2xl border border-accent/40 bg-accent-100 p-5">
+              <CheckCircle2 size={24} className="mt-0.5 shrink-0 text-accent" />
+              <div>
+                <p className="font-display text-base font-bold text-ink">Pagamento confirmado com sucesso!</p>
+                <p className="mt-0.5 text-sm text-graphite-600">
+                  Recebemos a confirmação do Mercado Pago. Seu pedido já entrou na fila de produção e você receberá atualizações por e-mail.
+                </p>
+              </div>
+            </div>
+          )}
+          {order.paymentStatus === "recusado" && (
+            <div className="flex items-start gap-3 rounded-2xl border border-danger/40 bg-danger/10 p-5">
+              <XCircle size={22} className="mt-0.5 shrink-0 text-danger" />
+              <div>
+                <p className="font-display text-sm font-bold text-danger">Pagamento não aprovado ou expirado</p>
+                <p className="mt-0.5 text-xs text-graphite-500">
+                  Você pode gerar um novo pagamento pelo Mercado Pago abaixo.
+                </p>
+              </div>
+            </div>
           )}
 
           <section className="rounded-2xl border border-graphite-100 p-6">

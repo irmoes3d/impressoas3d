@@ -57,6 +57,10 @@ export function PixPanel({
       </p>
       <p className="mt-1 font-display text-2xl font-bold text-ink">{formatBRL(amount)}</p>
       <p className="mt-1 text-xs text-graphite-400">Pedido {orderCode} · Aguardando confirmação</p>
+      <p className="mt-2 inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent-50 px-3 py-1 text-[11px] font-medium text-accent">
+        <span className="h-2 w-2 animate-pulse rounded-full bg-accent" />
+        Confirmando pagamento automaticamente nesta tela...
+      </p>
 
       {paymentInfo?.pixQrCodeBase64 && (
         <div className="mx-auto mt-5 w-fit rounded-2xl bg-white p-3">
