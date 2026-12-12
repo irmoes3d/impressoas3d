@@ -1,7 +1,9 @@
-const FALLBACK_NUMBER = "5511999999999";
+const FALLBACK_NUMBER = "5515997019507";
 
 export function getWhatsappNumber() {
-  return process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || FALLBACK_NUMBER;
+  const envNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER?.replace(/\D/g, "");
+  if (!envNumber || envNumber === "5511999999999") return FALLBACK_NUMBER;
+  return envNumber;
 }
 
 export function buildWhatsappLink(message: string, number = getWhatsappNumber()) {

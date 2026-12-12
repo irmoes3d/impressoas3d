@@ -17,6 +17,7 @@ interface AuthContextValue {
   profile: Profile | null;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null; role?: Profile["role"] }>;
+  signInWithGoogle: (next?: string) => Promise<{ error: string | null }>;
   signUp: (name: string, email: string, password: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
 }
@@ -71,6 +72,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const { data: signedProfile } = await supabase.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
         return { error: null, role: signedProfile?.role as Profile["role"] | undefined };
       },
+      signInWithGoogle: async (next = "/conta") => {
+        const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
+        const { error } = await supabase.auth.signInWithOAuth({
+          provider: "google",
+          options: {
+            redirectTo,
+            queryParams: {
+              access_type: "offline",
+              prompt: "select_account",
+            },
+          },
+        });
+        return { error: error ? traduzErro(error.message) : null };
+      },
       signUp: async (name, email, password) => {
         const { error } = await supabase.auth.signUp({
           email,
@@ -93,6 +108,7 @@ function traduzErro(message: string) {
   if (message.includes("Invalid login credentials")) return "E-mail ou senha incorretos.";
   if (message.includes("already registered")) return "Este e-mail já está cadastrado.";
   if (message.includes("Password should be")) return "A senha deve ter pelo menos 6 caracteres.";
+  if (message.includes("provider is not enabled")) return "O login com Google ainda precisa ser ativado no Supabase.";
   return message;
 }
 

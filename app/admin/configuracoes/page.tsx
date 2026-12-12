@@ -47,7 +47,7 @@ export default function AdminConfiguracoesPage() {
           <h2 className="font-display text-lg font-semibold text-ink">Dados da loja e contato</h2>
           <F label="Nome da loja"><input value={form.storeName} onChange={(e) => set("storeName", e.target.value)} className="input" /></F>
           <F label="E-mail de contato"><input type="email" value={form.email} onChange={(e) => set("email", e.target.value)} className="input" /></F>
-          <F label="Número do WhatsApp (com DDI e DDD, só dígitos)"><input value={form.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} className="input" placeholder="5511999999999" /></F>
+          <F label="Número do WhatsApp (com DDI e DDD, só dígitos)"><input value={form.whatsapp} onChange={(e) => set("whatsapp", e.target.value)} className="input" placeholder="5515997019507" /></F>
           <F label="Instagram"><input value={form.instagram} onChange={(e) => set("instagram", e.target.value)} className="input" placeholder="@usuario" /></F>
           <F label="Endereço / região de atendimento"><input value={form.address} onChange={(e) => set("address", e.target.value)} className="input" /></F>
           <F label="Horário de atendimento"><input value={form.businessHours} onChange={(e) => set("businessHours", e.target.value)} className="input" /></F>
