@@ -8,7 +8,7 @@ import { useCart } from "@/lib/context/CartContext";
 import { useAuth } from "@/lib/context/AuthContext";
 import { formatBRL } from "@/lib/format";
 import { evaluateCoupon } from "@/lib/coupons";
-import { calculateShipping, type ShippingOption } from "@/lib/shipping";
+import { calculateShipping, PICKUP_SOROCABA, type ShippingOption } from "@/lib/shipping";
 import { createOrder } from "@/lib/actions/orders";
 import { saveStoredOrder } from "@/lib/orders-store";
 import { getProductBySlug } from "@/lib/data/products";
@@ -51,8 +51,8 @@ export default function CheckoutPage() {
   const [cepLoading, setCepLoading] = useState(false);
   const [cepError, setCepError] = useState<string | null>(null);
 
-  const [shippingOptions, setShippingOptions] = useState<ShippingOption[]>([]);
-  const [shippingId, setShippingId] = useState<string | null>(null);
+  const [shippingOptions, setShippingOptions] = useState<ShippingOption[]>([PICKUP_SOROCABA]);
+  const [shippingId, setShippingId] = useState<string | null>(PICKUP_SOROCABA.id);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("pix");
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -178,33 +178,32 @@ export default function CheckoutPage() {
           </Section>
 
           <Section title="Entrega">
-            {shippingOptions.length === 0 ? (
-              <p className="text-sm text-graphite-400">Informe o CEP para ver as opções de frete.</p>
-            ) : (
-              <div className="space-y-2">
-                {shippingOptions.map((opt) => (
-                  <label
-                    key={opt.id}
-                    className={`flex cursor-pointer items-center justify-between rounded-xl border px-4 py-3 text-sm transition ${
-                      shippingId === opt.id ? "border-accent bg-accent-100/50" : "border-graphite-200"
-                    }`}
-                  >
-                    <span className="flex items-center gap-3">
-                      <input type="radio" name="shipping" checked={shippingId === opt.id} onChange={() => setShippingId(opt.id)} className="accent-accent" />
-                      <span>
-                        <span className="block font-medium text-ink">{opt.carrier} · {opt.service}</span>
-                        <span className="text-xs text-graphite-400">
-                          {opt.deadlineDays === 0 ? "Disponível após produção" : `até ${opt.deadlineDays} dias úteis após produção`}
-                        </span>
+            <div className="space-y-2">
+              {shippingOptions.map((opt) => (
+                <label
+                  key={opt.id}
+                  className={`flex cursor-pointer items-center justify-between rounded-xl border px-4 py-3 text-sm transition ${
+                    shippingId === opt.id ? "border-accent bg-accent-100/50" : "border-graphite-200"
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <input type="radio" name="shipping" checked={shippingId === opt.id} onChange={() => setShippingId(opt.id)} className="accent-accent" />
+                    <span>
+                      <span className="block font-medium text-ink">{opt.carrier} · {opt.service}</span>
+                      <span className="text-xs text-graphite-400">
+                        {opt.deadlineDays === 0 ? "Disponível após produção (combinar pelo WhatsApp)" : `até ${opt.deadlineDays} dias úteis após produção`}
                       </span>
                     </span>
-                    <span className={`font-display font-semibold ${opt.cost === 0 ? "text-accent" : "text-ink"}`}>
-                      {opt.cost === 0 ? "Grátis" : formatBRL(opt.cost)}
-                    </span>
-                  </label>
-                ))}
-              </div>
-            )}
+                  </span>
+                  <span className={`font-display font-semibold ${opt.cost === 0 ? "text-accent" : "text-ink"}`}>
+                    {opt.cost === 0 ? "Sem frete" : formatBRL(opt.cost)}
+                  </span>
+                </label>
+              ))}
+              {shippingOptions.length === 1 && (
+                <p className="pt-1 text-xs text-graphite-400">Informe o CEP acima para ver também as opções de envio pelos Correios (Mini Envios, PAC e SEDEX).</p>
+              )}
+            </div>
           </Section>
 
           <Section title="Pagamento">

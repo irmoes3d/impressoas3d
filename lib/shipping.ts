@@ -131,25 +131,28 @@ function priceByWeight(weightGrams: number, p300: number, p500: number, p1000: n
   return Math.round((p1000 + extraKgs * extraKg) * 100) / 100;
 }
 
+export const PICKUP_SOROCABA: ShippingOption = {
+  id: "retirada_sorocaba",
+  carrier: "Retirada em Sorocaba",
+  service: "Retirar pessoalmente em Sorocaba - SP (sem frete)",
+  cost: 0,
+  deadlineDays: 0,
+};
+
 export function calculateShipping(cep: string, weightGrams: number): ShippingOption[] {
-  const band = getRegionBand(cep);
+  const digits = cep.replace(/\D/g, "");
+  if (digits.length !== 8) {
+    return [PICKUP_SOROCABA];
+  }
+
+  const band = getRegionBand(digits);
   const pac = priceByWeight(weightGrams, band.pac300, band.pac500, band.pac1000, band.pacExtraKg);
   const sedex = priceByWeight(weightGrams, band.sedex300, band.sedex500, band.sedex1000, band.sedexExtraKg);
 
-  const options: ShippingOption[] = [];
-
-  if (isSorocabaCep(cep)) {
-    options.push({
-      id: "retirada_sorocaba",
-      carrier: "Retirada em Sorocaba",
-      service: "Retirar pessoalmente (combinar pelo WhatsApp)",
-      cost: 0,
-      deadlineDays: 0,
-    });
-  }
+  const deliveryOptions: ShippingOption[] = [];
 
   if (weightGrams <= 300) {
-    options.push({
+    deliveryOptions.push({
       id: "mini_envios",
       carrier: "Correios",
       service: "Mini Envios (pequenos objetos até 300g)",
@@ -158,10 +161,12 @@ export function calculateShipping(cep: string, weightGrams: number): ShippingOpt
     });
   }
 
-  options.push(
+  deliveryOptions.push(
     { id: "pac", carrier: "Correios", service: "PAC", cost: pac, deadlineDays: band.pacDays },
     { id: "sedex", carrier: "Correios", service: "SEDEX", cost: sedex, deadlineDays: band.sedexDays }
   );
 
-  return options;
+  return isSorocabaCep(digits)
+    ? [PICKUP_SOROCABA, ...deliveryOptions]
+    : [...deliveryOptions, PICKUP_SOROCABA];
 }
