@@ -81,7 +81,7 @@ export function AuthForms() {
     }
     setLoading(true);
     const { error: resetError } = await createSupabaseBrowserClient().auth.resetPasswordForEmail(normalizedEmail, {
-      redirectTo: `${window.location.origin}/conta/redefinir-senha`,
+      redirectTo: `${window.location.origin}/auth/callback?next=/conta/redefinir-senha`,
     });
     setLoading(false);
     if (resetError) {

@@ -21,6 +21,10 @@ export default function ContaLayout({ children }: { children: React.ReactNode })
   const pathname = usePathname();
   const router = useRouter();
 
+  if (pathname === "/conta/redefinir-senha") {
+    return <>{children}</>;
+  }
+
   if (loading) {
     return <div className="container-page py-24 text-center text-sm text-graphite-400">Carregando...</div>;
   }

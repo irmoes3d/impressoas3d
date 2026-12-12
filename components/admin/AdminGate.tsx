@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Loader2, LogIn } from "lucide-react";
 import { useAuth } from "@/lib/context/AuthContext";
 import { Logo } from "@/components/brand/Logo";
+import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 
 export function useIsStaff() {
   const { profile, loading } = useAuth();
@@ -17,6 +18,7 @@ export function AdminGate({ children }: { children: React.ReactNode }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   if (loading) {
@@ -29,10 +31,31 @@ export function AdminGate({ children }: { children: React.ReactNode }) {
     e.preventDefault();
     setBusy(true);
     setError(null);
+    setInfo(null);
     const result = await signIn(email, password);
     setBusy(false);
     if (result.error) setError(result.error);
     else if (result.role !== "admin" && result.role !== "funcionario") setError("Esta conta não possui acesso administrativo.");
+  }
+
+  async function requestReset() {
+    setError(null);
+    setInfo(null);
+    const normalized = email.trim().toLowerCase();
+    if (!normalized) {
+      setError("Informe seu e-mail acima para receber o link de recuperação.");
+      return;
+    }
+    setBusy(true);
+    const { error: resetError } = await createSupabaseBrowserClient().auth.resetPasswordForEmail(normalized, {
+      redirectTo: `${window.location.origin}/auth/callback?next=/conta/redefinir-senha`,
+    });
+    setBusy(false);
+    if (resetError) {
+      setError("Não foi possível enviar o e-mail de recuperação agora. Tente novamente em instantes.");
+      return;
+    }
+    setInfo("Se o e-mail estiver cadastrado, enviamos um link seguro para redefinir sua senha.");
   }
 
   return (
@@ -63,7 +86,11 @@ export function AdminGate({ children }: { children: React.ReactNode }) {
         <form onSubmit={handleSubmit} className="space-y-3">
           <input required type="email" placeholder="E-mail" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full rounded-xl border border-graphite-200 bg-paper px-4 py-2.5 text-sm text-ink outline-none focus:border-accent" />
           <input required type="password" placeholder="Senha" value={password} onChange={(e) => setPassword(e.target.value)} className="w-full rounded-xl border border-graphite-200 bg-paper px-4 py-2.5 text-sm text-ink outline-none focus:border-accent" />
+          <button type="button" onClick={requestReset} disabled={busy} className="text-xs font-medium text-accent hover:underline disabled:opacity-60">
+            Esqueci minha senha
+          </button>
           {error && <p className="text-xs text-danger">{error}</p>}
+          {info && <p className="text-xs text-ok">{info}</p>}
           <button type="submit" disabled={busy} className="neon-glow flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3 text-sm font-bold text-on-accent transition hover:bg-accent-600 disabled:opacity-60">
             {busy ? <Loader2 size={16} className="animate-spin" /> : <LogIn size={16} />} Entrar no painel
           </button>
