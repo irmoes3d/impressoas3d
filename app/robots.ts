@@ -3,6 +3,6 @@ import type { MetadataRoute } from "next";
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [{ userAgent: "*", allow: "/", disallow: ["/admin", "/conta", "/checkout"] }],
-    sitemap: "https://2irmaosimpressoes3d.com.br/sitemap.xml",
+    sitemap: "https://www.irmoes3d.shop/sitemap.xml",
   };
 }

@@ -10,7 +10,7 @@ import { AppProviders } from "@/lib/context/AppProviders";
 const inter = Inter({ variable: "--font-sans", subsets: ["latin"] });
 const sora = Sora({ variable: "--font-display", subsets: ["latin"], weight: ["500", "600", "700", "800"] });
 
-const siteUrl = "https://2irmaosimpressoes3d.com.br";
+const siteUrl = "https://www.irmoes3d.shop";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

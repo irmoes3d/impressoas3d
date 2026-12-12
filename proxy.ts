@@ -1,9 +1,19 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 
+const CANONICAL_ORIGIN = "https://www.irmoes3d.shop";
+
 // Mantém a sessão Supabase (cookies) atualizada a cada request, conforme o
 // padrão recomendado do @supabase/ssr para o App Router.
 export async function proxy(request: NextRequest) {
+  const host = (request.headers.get("x-forwarded-host") ?? request.headers.get("host") ?? "")
+    .split(":")[0]
+    .toLowerCase();
+  if (host.endsWith(".vercel.app") && !request.nextUrl.pathname.startsWith("/api/")) {
+    const destination = new URL(request.nextUrl.pathname + request.nextUrl.search, CANONICAL_ORIGIN);
+    return NextResponse.redirect(destination, 308);
+  }
+
   const nonce = Buffer.from(crypto.randomUUID()).toString("base64");
   const isDev = process.env.NODE_ENV === "development";
   const supabaseOrigin = process.env.NEXT_PUBLIC_SUPABASE_URL

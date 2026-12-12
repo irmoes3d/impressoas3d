@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { products } from "@/lib/data/products";
 import { categories } from "@/lib/data/categories";
 
-const BASE = "https://2irmaosimpressoes3d.com.br";
+const BASE = "https://www.irmoes3d.shop";
 
 const STATIC_ROUTES = [
   "", "produtos", "categorias", "personalizados", "como-funciona", "sobre", "contato",
