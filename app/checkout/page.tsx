@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Loader2, QrCode, ShieldCheck, Wallet } from "lucide-react";
 import { useCart } from "@/lib/context/CartContext";
+import { useAuth } from "@/lib/context/AuthContext";
 import { formatBRL } from "@/lib/format";
 import { evaluateCoupon } from "@/lib/coupons";
 import { calculateShipping, type ShippingOption } from "@/lib/shipping";
@@ -20,12 +21,25 @@ const PAYMENT_OPTIONS: { id: PaymentMethod; label: string; icon: typeof Wallet }
 
 export default function CheckoutPage() {
   const { items, subtotal, couponCode, clear } = useCart();
+  const { user, profile } = useAuth();
   const router = useRouter();
 
   const [name, setName] = useState("");
   const [document, setDocument] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
+
+  useEffect(() => {
+    if (!name && (profile?.name || user?.user_metadata?.full_name || user?.user_metadata?.name)) {
+      setName(profile?.name || String(user?.user_metadata?.full_name || user?.user_metadata?.name || ""));
+    }
+    if (!email && (profile?.email || user?.email)) {
+      setEmail(profile?.email || user?.email || "");
+    }
+    if (!phone && profile?.phone) {
+      setPhone(profile.phone);
+    }
+  }, [user, profile, name, email, phone]);
 
   const [cep, setCep] = useState("");
   const [street, setStreet] = useState("");
@@ -53,30 +67,43 @@ export default function CheckoutPage() {
     return sum + (product?.weightGrams ?? 150) * item.quantity;
   }, 0);
 
-  async function handleCepBlur() {
-    const digits = cep.replace(/\D/g, "");
+  async function lookupCep(rawCep: string) {
+    const digits = rawCep.replace(/\D/g, "");
     if (digits.length !== 8) return;
+
+    const options = calculateShipping(digits, totalWeight);
+    setShippingOptions(options);
+    setShippingId((prev) => (prev && options.some((o) => o.id === prev) ? prev : options[0].id));
+
     setCepLoading(true);
     setCepError(null);
     try {
       const res = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
       const data = await res.json();
       if (data.erro) {
-        setCepError("CEP não encontrado.");
+        setCepError("CEP não encontrado. Preencha o endereço manualmente.");
       } else {
-        setStreet(data.logradouro || "");
-        setDistrict(data.bairro || "");
-        setCity(data.localidade || "");
-        setState(data.uf || "");
+        setStreet((prev) => data.logradouro || prev);
+        setDistrict((prev) => data.bairro || prev);
+        setCity((prev) => data.localidade || prev);
+        setState((prev) => data.uf || prev);
       }
-      const options = calculateShipping(digits, totalWeight);
-      setShippingOptions(options);
-      setShippingId(options[0].id);
     } catch {
-      setCepError("Não foi possível buscar o CEP agora. Preencha manualmente.");
+      setCepError("Não foi possível buscar o endereço pelo CEP agora. Você pode preencher manualmente.");
     } finally {
       setCepLoading(false);
     }
+  }
+
+  function handleCepChange(value: string) {
+    setCep(value);
+    if (value.replace(/\D/g, "").length === 8) {
+      void lookupCep(value);
+    }
+  }
+
+  function handleCepBlur() {
+    void lookupCep(cep);
   }
 
   const coupon = evaluateCoupon(couponCode, subtotal);
@@ -128,14 +155,14 @@ export default function CheckoutPage() {
               <Input label="Nome completo" value={name} onChange={setName} required />
               <Input label="CPF/CNPJ" value={document} onChange={setDocument} required placeholder="000.000.000-00" />
               <Input label="E-mail" type="email" value={email} onChange={setEmail} required />
-              <Input label="WhatsApp / Telefone" value={phone} onChange={setPhone} required placeholder="(11) 99999-9999" />
+              <Input label="WhatsApp / Telefone" value={phone} onChange={setPhone} required placeholder="(15) 99701-9507" />
             </div>
           </Section>
 
           <Section title="Endereço de entrega">
             <div className="grid gap-4 sm:grid-cols-3">
               <div className="sm:col-span-1">
-                <Input label="CEP" value={cep} onChange={setCep} onBlur={handleCepBlur} required placeholder="00000-000" />
+                <Input label="CEP" value={cep} onChange={handleCepChange} onBlur={handleCepBlur} required placeholder="00000-000" />
                 {cepLoading && <p className="mt-1 flex items-center gap-1 text-xs text-graphite-400"><Loader2 size={12} className="animate-spin" /> Buscando endereço...</p>}
                 {cepError && <p className="mt-1 text-xs text-danger">{cepError}</p>}
               </div>
@@ -225,11 +252,16 @@ export default function CheckoutPage() {
           <button
             type="submit"
             disabled={!canSubmit || submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3.5 text-sm font-semibold text-on-accent transition hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-accent py-3.5 text-sm font-bold text-on-accent transition hover:bg-accent-600 disabled:cursor-not-allowed disabled:opacity-50"
           >
             {submitting ? <Loader2 size={16} className="animate-spin" /> : <ShieldCheck size={16} />}
             {submitting ? "Processando..." : "Finalizar compra"}
           </button>
+          {!canSubmit && !submitting && (
+            <p className="text-center text-xs text-graphite-400">
+              Preencha seus dados, CEP e endereço completo para liberar o pagamento.
+            </p>
+          )}
           {submitError && <p role="alert" className="text-center text-xs font-medium text-danger">{submitError}</p>}
           <p className="text-center text-xs text-graphite-400">
             Ao continuar você concorda com nossos{" "}
