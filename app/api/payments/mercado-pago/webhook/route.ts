@@ -20,7 +20,9 @@ function parseSignature(header: string) {
 function validSignature(signature: string, requestId: string, dataId: string, secret: string) {
   const { ts, v1 } = parseSignature(signature);
   if (!/^\d+$/.test(ts ?? "") || !/^[a-f0-9]{64}$/i.test(v1 ?? "")) return false;
-  const ageSeconds = Math.abs(Date.now() / 1000 - Number(ts));
+  const tsNum = Number(ts);
+  const tsSeconds = tsNum > 1e12 ? tsNum / 1000 : tsNum;
+  const ageSeconds = Math.abs(Date.now() / 1000 - tsSeconds);
   if (ageSeconds > 600) return false;
 
   const manifest = `id:${dataId.toLowerCase()};request-id:${requestId};ts:${ts};`;
@@ -50,8 +52,9 @@ export async function POST(request: Request) {
   } catch {
     return Response.json({ error: "Invalid JSON" }, { status: 400 });
   }
-  const dataId = String(url.searchParams.get("data.id") ?? body.data?.id ?? "");
+  const dataId = String(url.searchParams.get("data.id") ?? url.searchParams.get("id") ?? body.data?.id ?? "");
   if (!dataId || !requestId || !validSignature(signature, requestId, dataId, secret)) {
+    console.error("[mercado-pago] webhook invalid signature", { hasSig: Boolean(signature), hasReqId: Boolean(requestId), dataId });
     return Response.json({ error: "Invalid signature" }, { status: 401 });
   }
   if (body.type && body.type !== "payment") return Response.json({ accepted: true });

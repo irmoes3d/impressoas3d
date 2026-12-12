@@ -8,7 +8,11 @@ import { calculateShipping } from "@/lib/shipping";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { sendOrderNotification } from "@/lib/email/order-notifications";
-import { createMercadoPagoCheckoutPreference, createMercadoPagoPixPayment } from "@/lib/payments/mercado-pago";
+import {
+  createMercadoPagoCheckoutPreference,
+  createMercadoPagoPixPayment,
+  findLatestMercadoPagoPaymentByOrder,
+} from "@/lib/payments/mercado-pago";
 import type { Address, CartCustomization, Order, PaymentMethod } from "@/lib/types";
 
 interface CheckoutItemInput {
@@ -254,13 +258,79 @@ export async function getOrderPaymentStatus(orderId: string): Promise<{
   const admin = createSupabaseAdminClient();
   const { data } = await admin
     .from("orders")
-    .select("payment_status, status, tracking_code")
+    .select("id, code, customer_name, customer_email, total, payment_status, status, tracking_code")
     .eq("id", orderId)
     .maybeSingle();
   if (!data) return null;
+
+  let paymentStatus = data.payment_status as Order["paymentStatus"];
+  let status = data.status as Order["status"];
+
+  // Consulta autoritativa direta na API do Mercado Pago enquanto o pedido aguarda pagamento
+  if (paymentStatus === "aguardando") {
+    const mp = await findLatestMercadoPagoPaymentByOrder(orderId);
+    if (
+      mp &&
+      mp.currency_id === "BRL" &&
+      mp.external_reference === orderId &&
+      Math.abs(Number(data.total) - mp.transaction_amount) < 0.001
+    ) {
+      const mappedPaymentStatus: Order["paymentStatus"] =
+        mp.status === "approved"
+          ? "aprovado"
+          : ["refunded", "charged_back"].includes(mp.status)
+            ? "estornado"
+            : ["rejected", "cancelled"].includes(mp.status)
+              ? "recusado"
+              : "aguardando";
+
+      if (mappedPaymentStatus !== "aguardando") {
+        const now = new Date().toISOString();
+        await admin
+          .from("payments")
+          .update({
+            provider: "mercado_pago",
+            provider_payment_id: mp.id,
+            status: mappedPaymentStatus,
+            paid_at: mappedPaymentStatus === "aprovado" ? (mp.date_approved ?? now) : null,
+            verified_at: now,
+          })
+          .eq("order_id", orderId);
+
+        const nextStatus: Order["status"] =
+          mappedPaymentStatus === "aprovado" && status === "recebido" ? "pagamento_aprovado" : status;
+
+        await admin
+          .from("orders")
+          .update(
+            mappedPaymentStatus === "aprovado"
+              ? { payment_status: mappedPaymentStatus, status: nextStatus, kanban_stage: "aguardando" }
+              : { payment_status: mappedPaymentStatus }
+          )
+          .eq("id", orderId);
+
+        paymentStatus = mappedPaymentStatus;
+        status = nextStatus;
+
+        if (mappedPaymentStatus === "aprovado") {
+          await sendOrderNotification({
+            orderId: data.id,
+            orderCode: data.code,
+            customerName: data.customer_name,
+            customerEmail: data.customer_email,
+            status: "pagamento_aprovado",
+            trackingCode: data.tracking_code,
+            eventType: "payment_approved",
+            eventKey: `payment-approved:${mp.id}`,
+          });
+        }
+      }
+    }
+  }
+
   return {
-    paymentStatus: data.payment_status as Order["paymentStatus"],
-    status: data.status as Order["status"],
+    paymentStatus,
+    status,
     trackingCode: data.tracking_code ?? undefined,
   };
 }

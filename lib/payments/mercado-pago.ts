@@ -136,3 +136,52 @@ export async function createMercadoPagoCheckoutPreference(input: {
   if (!data.id || !data.init_point) return null;
   return { preferenceId: data.id, checkoutUrl: data.init_point };
 }
+
+export interface MercadoPagoVerifiedPayment {
+  id: string;
+  status: string;
+  currency_id: string;
+  external_reference: string | null;
+  transaction_amount: number;
+  date_approved?: string | null;
+}
+
+export async function findLatestMercadoPagoPaymentByOrder(
+  orderId: string
+): Promise<MercadoPagoVerifiedPayment | null> {
+  const accessToken = process.env.MERCADO_PAGO_ACCESS_TOKEN;
+  if (!accessToken) return null;
+
+  const res = await fetch(
+    `https://api.mercadopago.com/v1/payments/search?external_reference=${encodeURIComponent(orderId)}&sort=date_created&criteria=desc&limit=5`,
+    {
+      headers: { Authorization: `Bearer ${accessToken}`, Accept: "application/json" },
+      cache: "no-store",
+      signal: AbortSignal.timeout(8_000),
+    }
+  );
+  if (!res.ok) return null;
+
+  const payload = (await res.json().catch(() => ({}))) as {
+    results?: Array<{
+      id?: number | string;
+      status?: string;
+      currency_id?: string;
+      external_reference?: string | null;
+      transaction_amount?: number | string;
+      date_approved?: string | null;
+    }>;
+  };
+  const results = payload.results ?? [];
+  const chosen = results.find((p) => p.status === "approved") ?? results[0];
+  if (!chosen?.id || !chosen.status || !chosen.currency_id) return null;
+
+  return {
+    id: String(chosen.id),
+    status: chosen.status,
+    currency_id: chosen.currency_id,
+    external_reference: chosen.external_reference ?? null,
+    transaction_amount: Number(chosen.transaction_amount),
+    date_approved: chosen.date_approved ?? null,
+  };
+}

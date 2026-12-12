@@ -65,6 +65,7 @@ export default function OrderTrackingPage({ params }: { params: Promise<{ id: st
         });
       }
     };
+    void check();
     const timer = setInterval(check, 4000);
     return () => {
       cancelled = true;
