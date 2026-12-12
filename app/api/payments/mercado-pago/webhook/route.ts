@@ -68,11 +68,21 @@ export async function POST(request: Request) {
   }
 
   const admin = createSupabaseAdminClient();
-  const { data: payment } = await admin.from("payments")
-    .select("id, order_id, amount, provider_external_reference")
+  let { data: payment } = await admin.from("payments")
+    .select("id, order_id, amount, provider_payment_id, provider_external_reference")
     .eq("provider", "mercado_pago")
     .eq("provider_payment_id", dataId)
     .maybeSingle();
+
+  if (!payment && providerPayment.external_reference) {
+    const byRef = await admin.from("payments")
+      .select("id, order_id, amount, provider_payment_id, provider_external_reference")
+      .eq("provider", "mercado_pago")
+      .eq("provider_external_reference", providerPayment.external_reference)
+      .maybeSingle();
+    payment = byRef.data;
+  }
+
   if (!payment) return Response.json({ error: "Unknown payment" }, { status: 404 });
 
   const amountMatches = Math.abs(Number(payment.amount) - Number(providerPayment.transaction_amount)) < 0.001;
@@ -91,6 +101,7 @@ export async function POST(request: Request) {
   const status = internalStatus(providerPayment.status);
   const { error: paymentError } = await admin.from("payments").update({
     status,
+    provider_payment_id: payment.provider_payment_id ?? dataId,
     paid_at: status === "aprovado" ? (providerPayment.date_approved ?? new Date().toISOString()) : null,
     verified_at: new Date().toISOString(),
   }).eq("id", payment.id);

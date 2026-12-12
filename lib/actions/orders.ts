@@ -8,6 +8,7 @@ import { calculateShipping } from "@/lib/shipping";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { sendOrderNotification } from "@/lib/email/order-notifications";
+import { createMercadoPagoCheckoutPreference, createMercadoPagoPixPayment } from "@/lib/payments/mercado-pago";
 import type { Address, CartCustomization, Order, PaymentMethod } from "@/lib/types";
 
 interface CheckoutItemInput {
@@ -145,6 +146,41 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
   if (orderError || !orderRow) throw new Error("Não foi possível registrar o pedido com segurança.");
   order.id = orderRow.id;
 
+  let providerPaymentId: string | null = null;
+  let provider = order.paymentMethod === "mercado_pago" ? "mercado_pago" : "pix_pending";
+
+  if (order.paymentMethod === "pix") {
+    const pix = await createMercadoPagoPixPayment({
+      orderId: orderRow.id,
+      orderCode: order.code,
+      amount: total,
+      customerName,
+      customerEmail,
+      documentDigits,
+    });
+    if (pix) {
+      provider = "mercado_pago";
+      providerPaymentId = pix.providerPaymentId;
+      order.paymentInfo = {
+        pixQrCode: pix.pixQrCode,
+        pixQrCodeBase64: pix.pixQrCodeBase64,
+        checkoutUrl: pix.ticketUrl,
+      };
+    }
+  } else if (order.paymentMethod === "mercado_pago") {
+    const pref = await createMercadoPagoCheckoutPreference({
+      orderId: orderRow.id,
+      orderCode: order.code,
+      amount: total,
+      customerName,
+      customerEmail,
+    });
+    if (pref) {
+      provider = "mercado_pago";
+      order.paymentInfo = { checkoutUrl: pref.checkoutUrl };
+    }
+  }
+
   const { error: itemsError } = await admin.from("order_items").insert(items.map((item) => ({
     order_id: orderRow.id, product_id: isUuid(item.productId) ? item.productId : null,
     name: item.name, image_seed: item.imageSeed, unit_price: item.unitPrice,
@@ -152,7 +188,8 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
   })));
   const { error: paymentError } = await admin.from("payments").insert({
     order_id: orderRow.id, method: order.paymentMethod, status: "aguardando", amount: total,
-    provider: order.paymentMethod === "mercado_pago" ? "mercado_pago" : "pix_pending",
+    provider,
+    provider_payment_id: providerPaymentId,
     provider_external_reference: orderRow.id,
   });
   if (itemsError || paymentError) {

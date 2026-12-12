@@ -227,6 +227,11 @@ export interface Order {
   trackingCode?: string;
   createdAt: string;
   estimatedDate: string;
+  paymentInfo?: {
+    pixQrCode?: string;
+    pixQrCodeBase64?: string;
+    checkoutUrl?: string;
+  };
 }
 
 export type QuoteStatus = "novo" | "em_analise" | "orcamento_enviado" | "aprovado" | "recusado";

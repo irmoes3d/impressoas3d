@@ -24,10 +24,14 @@ export default function OrderTrackingPage({ params }: { params: Promise<{ id: st
       const supabase = createSupabaseBrowserClient();
       const { data } = await supabase.from("orders").select("*, order_items(*)").eq("id", id).maybeSingle();
       if (!active) return;
-      // Pedidos de visitantes (sem login) não passam pelo RLS sem sessão; nesse
-      // caso usamos o cache local gravado no checkout (lib/actions/orders.ts +
-      // saveStoredOrder) para mostrar a confirmação mesmo assim.
-      setOrder(data ? mapOrderRow(data as OrderRow) : (getStoredOrder(id) ?? null));
+      const cached = getStoredOrder(id);
+      if (data) {
+        const mapped = mapOrderRow(data as OrderRow);
+        if (cached?.paymentInfo) mapped.paymentInfo = cached.paymentInfo;
+        setOrder(mapped);
+      } else {
+        setOrder(cached ?? null);
+      }
     }
     load();
     return () => {
@@ -70,8 +74,13 @@ export default function OrderTrackingPage({ params }: { params: Promise<{ id: st
 
       <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
         <div className="space-y-8">
-          {order.paymentMethod === "pix" && order.paymentStatus === "aguardando" && (
-            <PixPanel amount={order.total} orderCode={order.code} />
+          {(order.paymentMethod === "pix" || order.paymentMethod === "mercado_pago") && order.paymentStatus === "aguardando" && (
+            <PixPanel
+              amount={order.total}
+              orderCode={order.code}
+              paymentMethod={order.paymentMethod}
+              paymentInfo={order.paymentInfo}
+            />
           )}
           {order.paymentStatus === "aprovado" && (
             <p className="flex items-center gap-2 rounded-xl bg-ok/10 px-4 py-3 text-sm font-medium text-ok">
