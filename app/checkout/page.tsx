@@ -193,10 +193,14 @@ export default function CheckoutPage() {
                       <input type="radio" name="shipping" checked={shippingId === opt.id} onChange={() => setShippingId(opt.id)} className="accent-accent" />
                       <span>
                         <span className="block font-medium text-ink">{opt.carrier} · {opt.service}</span>
-                        <span className="text-xs text-graphite-400">até {opt.deadlineDays} dias úteis após produção</span>
+                        <span className="text-xs text-graphite-400">
+                          {opt.deadlineDays === 0 ? "Disponível após produção" : `até ${opt.deadlineDays} dias úteis após produção`}
+                        </span>
                       </span>
                     </span>
-                    <span className="font-display font-semibold text-ink">{formatBRL(opt.cost)}</span>
+                    <span className={`font-display font-semibold ${opt.cost === 0 ? "text-accent" : "text-ink"}`}>
+                      {opt.cost === 0 ? "Grátis" : formatBRL(opt.cost)}
+                    </span>
                   </label>
                 ))}
               </div>
@@ -246,7 +250,7 @@ export default function CheckoutPage() {
           <div className="space-y-1.5 text-sm">
             <div className="flex justify-between text-graphite-500"><span>Subtotal</span><span>{formatBRL(subtotal)}</span></div>
             <div className="flex justify-between text-graphite-500"><span>Desconto</span><span>- {formatBRL(discount)}</span></div>
-            <div className="flex justify-between text-graphite-500"><span>Frete</span><span>{selectedShipping ? formatBRL(selectedShipping.cost) : "—"}</span></div>
+            <div className="flex justify-between text-graphite-500"><span>Frete</span><span>{selectedShipping ? (selectedShipping.cost === 0 ? "Grátis (Retirada)" : formatBRL(selectedShipping.cost)) : "—"}</span></div>
             <div className="flex justify-between border-t border-graphite-200 pt-2 font-display text-base font-bold text-ink"><span>Total</span><span>{formatBRL(Math.max(0, total))}</span></div>
           </div>
           <button
