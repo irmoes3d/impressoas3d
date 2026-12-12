@@ -135,6 +135,10 @@ export default function CheckoutPage() {
       });
       saveStoredOrder(order);
       clear();
+      if (order.paymentInfo?.checkoutUrl && !order.paymentInfo?.pixQrCode) {
+        window.location.assign(order.paymentInfo.checkoutUrl);
+        return;
+      }
       router.push(`/pedido/${order.id}`);
     } catch (error) {
       setSubmitError(error instanceof Error ? error.message : "Não foi possível finalizar o pedido.");

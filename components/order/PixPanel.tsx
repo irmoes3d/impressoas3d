@@ -1,28 +1,45 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Copy, ExternalLink, ShieldCheck } from "lucide-react";
+import { Check, Copy, ExternalLink, Loader2, ShieldCheck } from "lucide-react";
 import { formatBRL } from "@/lib/format";
+import { createOrderCheckoutLink } from "@/lib/actions/orders";
 import type { Order } from "@/lib/types";
 
 export function PixPanel({
+  orderId,
   amount,
   orderCode,
   paymentMethod = "pix",
   paymentInfo,
 }: {
+  orderId: string;
   amount: number;
   orderCode: string;
   paymentMethod?: Order["paymentMethod"];
   paymentInfo?: Order["paymentInfo"];
 }) {
   const [copied, setCopied] = useState(false);
+  const [loadingLink, setLoadingLink] = useState(false);
+  const [linkError, setLinkError] = useState<string | null>(null);
 
   async function copyCode() {
     if (!paymentInfo?.pixQrCode) return;
     await navigator.clipboard.writeText(paymentInfo.pixQrCode);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
+  }
+
+  async function openMercadoPago() {
+    setLoadingLink(true);
+    setLinkError(null);
+    const result = await createOrderCheckoutLink(orderId);
+    if (result.checkoutUrl) {
+      window.location.assign(result.checkoutUrl);
+      return;
+    }
+    setLoadingLink(false);
+    setLinkError(result.error ?? "Não foi possível abrir o Mercado Pago.");
   }
 
   const hasPix = Boolean(paymentInfo?.pixQrCode || paymentInfo?.pixQrCodeBase64);
@@ -36,7 +53,7 @@ export function PixPanel({
           ? "Pague com Pix via Mercado Pago"
           : paymentMethod === "mercado_pago"
             ? "Pagamento seguro via Mercado Pago"
-            : "Pix aguardando emissão segura"}
+            : "Finalize seu pagamento pelo Mercado Pago"}
       </p>
       <p className="mt-1 font-display text-2xl font-bold text-ink">{formatBRL(amount)}</p>
       <p className="mt-1 text-xs text-graphite-400">Pedido {orderCode} · Aguardando confirmação</p>
@@ -71,8 +88,6 @@ export function PixPanel({
       {!hasPix && hasCheckout && (
         <a
           href={paymentInfo!.checkoutUrl}
-          target="_blank"
-          rel="noreferrer"
           className="neon-glow mx-auto mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-on-accent transition hover:bg-accent-600"
         >
           Pagar agora no Mercado Pago <ExternalLink size={16} />
@@ -86,14 +101,23 @@ export function PixPanel({
           rel="noreferrer"
           className="mt-3 inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
         >
-          Abrir boleto/comprovante Pix no Mercado Pago <ExternalLink size={13} />
+          Abrir comprovante Pix no Mercado Pago <ExternalLink size={13} />
         </a>
       )}
 
       {!hasPix && !hasCheckout && (
-        <p className="mx-auto mt-4 max-w-md rounded-xl bg-graphite-100/70 p-3 text-xs text-graphite-600">
-          Aguardando emissão do pagamento pelo Mercado Pago. Não realize pagamentos por códigos ou links recebidos fora deste site.
-        </p>
+        <div className="mx-auto mt-5 max-w-md space-y-3">
+          <button
+            type="button"
+            onClick={openMercadoPago}
+            disabled={loadingLink}
+            className="neon-glow inline-flex w-full items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 text-sm font-bold text-on-accent transition hover:bg-accent-600 disabled:opacity-60"
+          >
+            {loadingLink ? <Loader2 size={16} className="animate-spin" /> : <ExternalLink size={16} />}
+            {loadingLink ? "Abrindo Mercado Pago..." : "Pagar agora no Mercado Pago"}
+          </button>
+          {linkError && <p className="text-xs font-medium text-danger">{linkError}</p>}
+        </div>
       )}
     </div>
   );

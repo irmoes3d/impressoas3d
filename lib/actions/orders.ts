@@ -166,6 +166,17 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
         pixQrCodeBase64: pix.pixQrCodeBase64,
         checkoutUrl: pix.ticketUrl,
       };
+    } else {
+      const pref = await createMercadoPagoCheckoutPreference({
+        orderId: orderRow.id,
+        orderCode: order.code,
+        amount: total,
+        customerName,
+      });
+      if (pref) {
+        provider = "mercado_pago";
+        order.paymentInfo = { checkoutUrl: pref.checkoutUrl };
+      }
     }
   } else if (order.paymentMethod === "mercado_pago") {
     const pref = await createMercadoPagoCheckoutPreference({
@@ -173,7 +184,6 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
       orderCode: order.code,
       amount: total,
       customerName,
-      customerEmail,
     });
     if (pref) {
       provider = "mercado_pago";
@@ -202,4 +212,35 @@ export async function createOrder(input: CreateOrderInput): Promise<Order> {
     eventKey: `new-order:${order.id}`, adminOnly: true,
   });
   return order;
+}
+
+export async function createOrderCheckoutLink(orderId: string): Promise<{ checkoutUrl?: string; error?: string }> {
+  if (!isUuid(orderId)) return { error: "Pedido inválido." };
+  const admin = createSupabaseAdminClient();
+  const { data: order } = await admin
+    .from("orders")
+    .select("id, code, customer_name, total, payment_status")
+    .eq("id", orderId)
+    .maybeSingle();
+
+  if (!order) return { error: "Pedido não encontrado." };
+  if (order.payment_status === "aprovado") return { error: "Este pedido já foi pago." };
+
+  const pref = await createMercadoPagoCheckoutPreference({
+    orderId: order.id,
+    orderCode: order.code,
+    amount: Number(order.total),
+    customerName: order.customer_name,
+  });
+
+  if (!pref) {
+    return { error: "Não foi possível gerar o link do Mercado Pago agora. Tente novamente em instantes." };
+  }
+
+  await admin
+    .from("payments")
+    .update({ provider: "mercado_pago", provider_external_reference: order.id })
+    .eq("order_id", order.id);
+
+  return { checkoutUrl: pref.checkoutUrl };
 }

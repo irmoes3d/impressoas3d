@@ -57,7 +57,11 @@ export async function createMercadoPagoPixPayment(input: {
     signal: AbortSignal.timeout(10_000),
   });
 
-  if (!res.ok) return null;
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    console.error("[mercado-pago] pix error:", res.status, errText.slice(0, 400));
+    return null;
+  }
 
   const data = (await res.json()) as {
     id?: number | string;
@@ -85,7 +89,6 @@ export async function createMercadoPagoCheckoutPreference(input: {
   orderCode: string;
   amount: number;
   customerName: string;
-  customerEmail: string;
 }): Promise<MercadoPagoCheckoutResult | null> {
   const accessToken = process.env.MERCADO_PAGO_ACCESS_TOKEN;
   if (!accessToken) return null;
@@ -109,7 +112,6 @@ export async function createMercadoPagoCheckoutPreference(input: {
       ],
       payer: {
         name: input.customerName,
-        email: input.customerEmail,
       },
       external_reference: input.orderId,
       notification_url: WEBHOOK_URL,
@@ -124,7 +126,12 @@ export async function createMercadoPagoCheckoutPreference(input: {
     signal: AbortSignal.timeout(10_000),
   });
 
-  if (!res.ok) return null;
+  if (!res.ok) {
+    const errText = await res.text().catch(() => "");
+    console.error("[mercado-pago] preference error:", res.status, errText.slice(0, 400));
+    return null;
+  }
+
   const data = (await res.json()) as { id?: string; init_point?: string };
   if (!data.id || !data.init_point) return null;
   return { preferenceId: data.id, checkoutUrl: data.init_point };

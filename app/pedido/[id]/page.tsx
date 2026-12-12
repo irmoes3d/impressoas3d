@@ -76,6 +76,7 @@ export default function OrderTrackingPage({ params }: { params: Promise<{ id: st
         <div className="space-y-8">
           {(order.paymentMethod === "pix" || order.paymentMethod === "mercado_pago") && order.paymentStatus === "aguardando" && (
             <PixPanel
+              orderId={order.id}
               amount={order.total}
               orderCode={order.code}
               paymentMethod={order.paymentMethod}
