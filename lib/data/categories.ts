@@ -4,6 +4,7 @@ export const categories: Category[] = [
   { id: "cat-decoracao", slug: "decoracao", name: "Decoração", description: "Peças autorais para dar personalidade a qualquer ambiente.", icon: "sparkles" },
   { id: "cat-geek", slug: "geek", name: "Geek", description: "Itens de séries, filmes e cultura pop impressos em alta definição.", icon: "wand-2" },
   { id: "cat-games", slug: "games", name: "Games", description: "Suportes, troféus e réplicas para quem vive o universo dos games.", icon: "gamepad-2" },
+  { id: "cat-cosplay", slug: "cosplay", name: "Cosplay", description: "Capacetes, máscaras, props, armaduras e acessórios impressos em 3D para cosplay.", icon: "shield" },
   { id: "cat-miniaturas", slug: "miniaturas", name: "Miniaturas", description: "Miniaturas detalhadas para colecionar, jogar ou presentear.", icon: "users" },
   { id: "cat-organizadores", slug: "organizadores", name: "Organizadores", description: "Soluções inteligentes para organizar casa, mesa e ferramentas.", icon: "archive" },
   { id: "cat-chaveiros", slug: "chaveiros", name: "Chaveiros", description: "Chaveiros personalizados com nome, cor e acabamento à sua escolha.", icon: "key" },

@@ -1,12 +1,12 @@
 import Link from "next/link";
 import {
   Archive, Briefcase, Flower2, Gamepad2, Gift, Key, Lamp, LucideIcon,
-  Monitor, Palette, Ruler, Sparkles, Users, Wand2, Wrench,
+  Monitor, Palette, Ruler, Shield, Sparkles, Users, Wand2, Wrench,
 } from "lucide-react";
 import type { Category } from "@/lib/types";
 
 const ICONS: Record<string, LucideIcon> = {
-  sparkles: Sparkles, "wand-2": Wand2, "gamepad-2": Gamepad2, users: Users,
+  sparkles: Sparkles, "wand-2": Wand2, "gamepad-2": Gamepad2, shield: Shield, users: Users,
   archive: Archive, key: Key, gift: Gift, wrench: Wrench, briefcase: Briefcase,
   monitor: Monitor, "flower-2": Flower2, lamp: Lamp, palette: Palette, ruler: Ruler,
 };
